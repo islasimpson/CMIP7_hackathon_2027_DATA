@@ -23,6 +23,8 @@ class Settings:
     stac_cache_hours: float
     cache_dir: Path
     max_per_host: int
+    host_limits: dict
+    download_retry_waits: list
     download_workers: int
     download_retries: int
     download_timeout: int
@@ -47,6 +49,8 @@ def load_settings(path: Path | None = None) -> Settings:
         stac_cache_hours=float(s.get("stac_cache_hours", 6)),
         cache_dir=REPO_ROOT / ".cache",
         max_per_host=int(s.get("max_per_host", 2)),
+        host_limits={k: int(v) for k, v in (s.get("host_limits") or {}).items()},
+        download_retry_waits=[int(x) for x in (s.get("download_retry_waits") or [60, 120, 240, 420])],
         download_workers=int(s.get("download_workers", 4)),
         download_retries=int(s.get("download_retries", 3)),
         download_timeout=int(s.get("download_timeout", 300)),

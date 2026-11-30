@@ -25,7 +25,14 @@ stac_cache_hours: 6
 # data node.
 download_workers: 4
 max_per_host: 2
-download_retries: 3
+# Per-node overrides of max_per_host. CEDA drops TLS connections when busy, so
+# only one download at a time from it.
+host_limits:
+  esgf.ceda.ac.uk: 1
+# Attempts per file, and the waits (seconds) between attempts: ~14 min in total,
+# so a node that is briefly throttling us has time to recover.
+download_retries: 5
+download_retry_waits: [60, 120, 240, 420]
 download_timeout: 300   # seconds per request (connect/read)
 
 # Data nodes whose SSL certificate is broken (e.g. expired) and which we still

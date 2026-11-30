@@ -48,7 +48,7 @@ def _host_slot(host: str, settings: Settings) -> threading.BoundedSemaphore:
     """Limit simultaneous downloads from one data node (settings.max_per_host)."""
     with _host_lock:
         if host not in _host_sems:
-            _host_sems[host] = threading.BoundedSemaphore(settings.max_per_host)
+            _host_sems[host] = threading.BoundedSemaphore(settings.host_limits.get(host, settings.max_per_host))
         return _host_sems[host]
 
 
@@ -75,8 +75,11 @@ def fetch_file(rf: RemoteFile, dest: Path, settings: Settings) -> str:
     dest.parent.mkdir(parents=True, exist_ok=True)
     part = dest.with_name(dest.name + ".part")
     last_err = None
+    bad_urls: set[str] = set()   # mirrors serving the wrong content: retrying won't help
     for attempt in range(settings.download_retries):
         for url in rf.urls:
+            if url in bad_urls:
+                continue
             host = url.split("/")[2].split(":")[0]
             # Hosts listed in insecure_ssl_hosts (e.g. expired certificates) are fetched without
             # certificate verification, but only when a published sha256 exists to verify against.
@@ -96,8 +99,10 @@ def fetch_file(rf: RemoteFile, dest: Path, settings: Settings) -> str:
                             h.update(b)
                 digest = h.hexdigest()
                 if rf.size is not None and part.stat().st_size != rf.size:
+                    bad_urls.add(url)
                     raise IOError(f"size mismatch {part.stat().st_size} != {rf.size}")
                 if rf.sha256 and digest != rf.sha256:
+                    bad_urls.add(url)
                     raise IOError("checksum mismatch")
                 if not verify and digest != rf.sha256:  # belt and braces: never accept unverified
                     raise IOError("unverified download without checksum")
@@ -107,7 +112,11 @@ def fetch_file(rf: RemoteFile, dest: Path, settings: Settings) -> str:
                 last_err = e
                 log.warning("  %s from %s failed: %s", rf.name, url.split("/")[2], e)
                 part.unlink(missing_ok=True)
-        time.sleep(15 * (attempt + 1))
+        if len(bad_urls) == len(rf.urls):
+            break                     # every source serves wrong content
+        if attempt < settings.download_retries - 1:
+            waits = settings.download_retry_waits
+            time.sleep(waits[min(attempt, len(waits) - 1)])
     raise IOError(f"all attempts failed ({last_err})")
 
 
