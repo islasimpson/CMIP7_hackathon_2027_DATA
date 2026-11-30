@@ -40,12 +40,14 @@ requests:
       - tas_tavg-h2m-hxy-u        # monthly mean (CMIP6 Amon/tas)
       - tas_tmaxavg-h2m-hxy-u     # monthly mean of daily max (CMIP6 Amon/tasmax)
       - tas_tminavg-h2m-hxy-u     # monthly mean of daily min (CMIP6 Amon/tasmin)
+      - ts_tavg-u-hxy-u           # monthly mean surface temperature
 
-  # Precipitation
+  # Single level hydrological quantities 
   - experiments: [historical, piControl, scen7-m]
     frequency: mon
-    variables:
-      - pr_tavg-u-hxy-u           # monthly mean (CMIP6 Amon/pr)
+    variables: [ pr_tavg-u-hxy-u, huss_tavg-h2m-hxy-u, hurs_tavg-h2m-hxy-u,
+                 evspsbl_tavg-u-hxy-u, prc_tavg-u-hxy-u, prsn_tavg-u-hxy-u,
+                 prw_tavg-u-hxy-u ]
 
   # TOA and surface radiative fluxes, latent and sensible heat fluxes
   - experiments: [historical, piControl, scen7-m]
@@ -55,6 +57,25 @@ requests:
                 rsds_tavg-u-hxy-u, rsus_tavg-u-hxy-u, rlds_tavg-u-hxy-u, rlus_tavg-u-hxy-u,
                 rsdscs_tavg-u-hxy-u, rsuscs_tavg-u-hxy-u, rldscs_tavg-u-hxy-u,
                 hfls_tavg-u-hxy-u, hfss_tavg-u-hxy-u]
+
+  # Circulation related variables (single level)
+  - experiments: [historical, piControl, scen7-m]
+    frequency: mon
+    variables: [ psl_tavg-u-hxy-u, ps_tavg-u-hxy-u, uas_tavg-h10m-hxy-u, vas_tavg-h10m-hxy-u,
+                 sfcWind_tavg-h10m-hxy-u, tauu_tavg-u-hxy-u, tauv_tavg-u-hxy-u ]
+
+  # Cloud related variables (single level)
+  - experiments: [historical, piControl, scen7-m]
+    frequency: mon
+    variables: [clt_tavg-u-hxy-u, clivi_tavg-u-hxy-u, clwvi_tavg-u-hxy-u]
+
+  # Monthly atmospheric fields on pressure levels
+  - experiments: [historical, piControl, scen7-m]
+    frequency: mon
+    variables: [ta_tavg-p19-hxy-air, ua_tavg-p19-hxy-air, va_tavg-p19-hxy-air, 
+                zg_tavg-p19-hxy-air, wap_tavg-p19-hxy-air, hur_tavg-p19-hxy-air,
+                hus_tavg-p19-hxy-u ]
+    exclude_models: [UKCM2a-0-HH]   # high-res: ~3 TB of pressure-level data; skipped for now
 
   # Examples for later (uncomment / edit):
   # - experiments: [historical]
