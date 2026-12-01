@@ -9,7 +9,9 @@ from __future__ import annotations
 import argparse
 import logging
 import os
+import signal
 import sys
+import time
 from dataclasses import asdict
 
 from . import archive, catalog, download, site, stac
@@ -48,6 +50,9 @@ def main(argv=None):
     ap.add_argument("--dry-run", action="store_true", help="for update: report what would be fetched/moved")
     ap.add_argument("--refresh", action="store_true",
                     help="ignore cached index results and query ESGF again")
+    ap.add_argument("--max-hours", type=float, default=None,
+                    help="for update: start no new downloads after this many hours, then finish "
+                         "normally (catalog, site); the rest is fetched by the next run")
     ap.add_argument("--no-site", action="store_true", help="don't rebuild the website")
     ap.add_argument("-v", "--verbose", action="store_true")
     a = ap.parse_args(argv)
@@ -70,6 +75,15 @@ def main(argv=None):
     except LockHeld as e:
         log.error("%s", e)
         return 4
+
+    # PBS sends SIGTERM at the walltime limit (and qdel): drop the lock before going, so the
+    # next job in a chain can start. (Download threads can't be unwound cleanly; partial
+    # files are discarded and verified staged files are reused by the next run.)
+    def _term(signum, _frame):
+        log.error("terminated (signal %d); releasing run lock", signum)
+        lock.release()
+        os._exit(143)
+    signal.signal(signal.SIGTERM, _term)
     try:
         return _run(a, settings)
     finally:
@@ -93,10 +107,13 @@ def _run(a, settings):
     log.info("plan: %s", _summary(items))
 
     if a.command == "update":
-        stats = download.run(items, settings, dry_run=a.dry_run)
+        deadline = time.time() + a.max_hours * 3600 if a.max_hours else None
+        stats = download.run(items, settings, dry_run=a.dry_run, deadline=deadline)
         log.info("%s %d files (%s) for %d datasets; %d datasets installed",
                  "would fetch" if a.dry_run else "attempted", stats["files"], _gb(stats["bytes"]),
                  stats["datasets"], stats["installed"])
+        if stats.get("deferred"):
+            log.info("%d files deferred to the next run (time limit)", stats["deferred"])
         moved = download.move_retracted(items, settings, dry_run=a.dry_run)
         if moved:
             log.warning("%s %d retracted datasets", "would move" if a.dry_run else "moved", len(moved))

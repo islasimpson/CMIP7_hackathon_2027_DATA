@@ -15,10 +15,13 @@ set -u
 REPO=/glade/u/home/islas/python/CMIP7_hackathon_2027_DATA
 cd "$REPO"
 mkdir -p logs
-LOG=logs/update_$(date +%Y%m%d_%H%M).log
+LOG=logs/update_$(date +%Y%m%d_%H%M)_${PBS_JOBID%%.*}.log
 
 echo "cmip7arch update on $(hostname), job ${PBS_JOBID:-interactive}" | tee "$LOG"
-bin/cmip7arch update --refresh ${CMIP7ARCH_ARGS:-} >> "$LOG" 2>&1
+# Stop starting new downloads well before the 24 h walltime so the run can finish cleanly
+# (install what verified, write catalog + site, release the lock, publish). The next run
+# continues where this one stopped.
+bin/cmip7arch update --refresh --max-hours ${CMIP7ARCH_MAX_HOURS:-22} ${CMIP7ARCH_ARGS:-} >> "$LOG" 2>&1
 rc=$?
 echo "cmip7arch exit code $rc" | tee -a "$LOG"
 

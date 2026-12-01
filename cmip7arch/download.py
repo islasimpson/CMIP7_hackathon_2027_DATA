@@ -67,11 +67,17 @@ def _interleave_by_host(jobs: list) -> list:
     return out
 
 
-def fetch_file(rf: RemoteFile, dest: Path, settings: Settings) -> str:
+class Deferred(Exception):
+    """Not attempted because the run's time limit was reached; picked up by the next run."""
+
+
+def fetch_file(rf: RemoteFile, dest: Path, settings: Settings, deadline: float | None = None) -> str:
     """Download rf to dest (via dest.part), verify, return sha256. Reuses a verified dest."""
     ok, digest = _verify(dest, rf)
     if ok:
         return digest
+    if deadline and time.time() > deadline:
+        raise Deferred()
     dest.parent.mkdir(parents=True, exist_ok=True)
     part = dest.with_name(dest.name + ".part")
     last_err = None
@@ -114,6 +120,8 @@ def fetch_file(rf: RemoteFile, dest: Path, settings: Settings) -> str:
                 part.unlink(missing_ok=True)
         if len(bad_urls) == len(rf.urls):
             break                     # every source serves wrong content
+        if deadline and time.time() > deadline:
+            raise Deferred()
         if attempt < settings.download_retries - 1:
             waits = settings.download_retry_waits
             time.sleep(waits[min(attempt, len(waits) - 1)])
@@ -151,10 +159,14 @@ def _install(item: PlanItem, settings: Settings, staged: dict[str, tuple[Path, s
             append_info(target, f.created, ds.version, digest, f.tracking_id, f.esgf_path)
 
 
-def run(items: list[PlanItem], settings: Settings, dry_run: bool = False) -> dict:
+def run(items: list[PlanItem], settings: Settings, dry_run: bool = False,
+        deadline: float | None = None) -> dict:
+    """Download everything pending. Each dataset is installed as soon as all its files have
+    verified, so an interrupted run keeps what it finished. After `deadline` (epoch seconds)
+    no new downloads are started; those files are left for the next run."""
     todo = [i for i in items if i.status in ("new", "update", "incomplete")]
     stats = {"datasets": len(todo), "files": 0, "bytes": 0, "failed": [], "installed": 0,
-             "errors": {}}
+             "deferred": 0, "errors": {}}
 
     # Files already present locally with the right checksum don't need fetching (common
     # when a new version only changes some files).
@@ -172,33 +184,57 @@ def run(items: list[PlanItem], settings: Settings, dry_run: bool = False) -> dic
         return stats
 
     staged: dict[Path, dict[str, tuple[Path, str]]] = {it.relpath: {} for it in todo}
-    failed: set[Path] = set()
+    remaining: dict[Path, int] = defaultdict(int)
+    for it, _ in jobs:
+        remaining[it.relpath] += 1
+    failed: set[Path] = set()      # had a download failure
+    deferred: set[Path] = set()    # not finished before the deadline
+
+    def install(it: PlanItem) -> None:
+        try:
+            _install(it, settings, staged[it.relpath])
+        except Exception as e:  # noqa: BLE001
+            log.error("installing %s failed: %s", it.relpath, e)
+            stats["errors"].setdefault(it.relpath, []).append(f"install: {e}")
+            return
+        stats["installed"] += 1
+        stage_dir = settings.incoming_dir / it.relpath
+        shutil.rmtree(stage_dir, ignore_errors=True)
+        _prune_empty(stage_dir.parent, settings.incoming_dir)
+
+    # datasets with nothing to fetch (all files already local) can be installed straight away
+    for it in todo:
+        if remaining[it.relpath] == 0:
+            install(it)
+
     with ThreadPoolExecutor(settings.download_workers) as pool:
         futs = {}
         for it, f in jobs:
             dest = settings.incoming_dir / it.relpath / f"v{it.remote.version}" / f.name
-            futs[pool.submit(fetch_file, f, dest, settings)] = (it, f, dest)
+            futs[pool.submit(fetch_file, f, dest, settings, deadline)] = (it, f, dest)
         for n, fut in enumerate(as_completed(futs), 1):
             it, f, dest = futs[fut]
+            remaining[it.relpath] -= 1
             try:
                 digest = fut.result()
                 staged[it.relpath][f.name] = (dest, digest)
                 log.info("[%d/%d] ok  %s", n, len(futs), f.name)
+            except Deferred:
+                deferred.add(it.relpath)
+                stats["deferred"] += 1
             except Exception as e:  # noqa: BLE001
                 failed.add(it.relpath)
                 stats["errors"].setdefault(it.relpath, []).append(f"{f.name}: {e}")
                 stats["failed"].append(f"{f.name}: {e}")
                 log.error("[%d/%d] FAILED %s: %s", n, len(futs), f.name, e)
-
-    for it in todo:
-        if it.relpath in failed:
-            log.error("not installing %s (download failures; will retry next run)", it.relpath)
-            continue
-        _install(it, settings, staged[it.relpath])
-        stats["installed"] += 1
-        stage_dir = settings.incoming_dir / it.relpath
-        shutil.rmtree(stage_dir, ignore_errors=True)
-        _prune_empty(stage_dir.parent, settings.incoming_dir)
+            if remaining[it.relpath] == 0:
+                if it.relpath in failed:
+                    log.error("not installing %s (download failures; will retry next run)", it.relpath)
+                elif it.relpath not in deferred:
+                    install(it)
+    if stats["deferred"]:
+        log.warning("time limit reached: %d files in %d datasets left for the next run",
+                    stats["deferred"], len(deferred - failed))
     return stats
 
 
