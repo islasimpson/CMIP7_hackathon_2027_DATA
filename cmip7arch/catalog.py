@@ -3,7 +3,9 @@ from __future__ import annotations
 
 import csv
 import datetime as dt
+import io
 import json
+import os
 from pathlib import Path
 
 from .archive import LocalDataset, PlanItem
@@ -33,9 +35,31 @@ def _row(settings: Settings, rel: Path, status: str, remote=None, local: LocalDa
     }
 
 
-def _previous_errors(settings: Settings) -> dict:
+def catalog_files(settings: Settings, name: str = "") -> tuple[Path, Path]:
+    """status JSON + CSV for one wishlist ("" = the main wishlist)."""
+    sfx = f"_{name}" if name else ""
+    return settings.catalog_dir / f"status{sfx}.json", settings.catalog_dir / f"datasets{sfx}.csv"
+
+
+def all_status_files(settings: Settings) -> list[Path]:
+    return sorted(settings.catalog_dir.glob("status*.json"))
+
+
+def _atomic_write(path: Path, text: str) -> None:
+    tmp = path.with_name(f".{path.name}.tmp{os.getpid()}")
+    tmp.write_text(text)
+    tmp.replace(path)
+
+
+def _covered(rel: Path, reqs) -> bool:
+    """Is this local dataset one that the given wishlist asks for?"""
+    exp, _table, var = rel.parts[:3]
+    return any(exp in r.experiments and r.matches_branded(var) for r in reqs)
+
+
+def _previous_errors(settings: Settings, name: str = "") -> dict:
     """Errors recorded by the last update run (kept so `check` doesn't erase them)."""
-    p = settings.catalog_dir / "status.json"
+    p = catalog_files(settings, name)[0]
     if not p.exists():
         return {}
     try:
@@ -47,9 +71,11 @@ def _previous_errors(settings: Settings) -> dict:
 
 
 def build_rows(settings: Settings, items: list[PlanItem], local: dict, retracted: dict,
-               errors: dict | None = None) -> list[dict]:
-    """errors: relpath -> messages from this update run; None/{} keeps the previous run's errors."""
-    prev = _previous_errors(settings) if not errors else {}
+               errors: dict | None = None, reqs=None, name: str = "") -> list[dict]:
+    """errors: relpath -> messages from this update run; None/{} keeps the previous run's errors.
+    reqs: this wishlist's requests; local-only/retracted rows are limited to what it covers, so
+    several wishlists can each keep their own catalog."""
+    prev = _previous_errors(settings, name) if not errors else {}
     rows, seen = [], set()
     for it in items:
         if it.status == "retracted":
@@ -74,14 +100,15 @@ def build_rows(settings: Settings, items: list[PlanItem], local: dict, retracted
         rows.append(row)
         seen.add(it.relpath)
     for rel, loc in sorted(local.items()):
-        if rel not in seen:
+        if rel not in seen and (reqs is None or _covered(rel, reqs)):
             rows.append(_row(settings, rel, "local-only", None, loc))
     for rel, loc in sorted(retracted.items()):
-        rows.append(_row(settings, rel, "retracted", None, loc))
+        if reqs is None or _covered(rel, reqs):
+            rows.append(_row(settings, rel, "retracted", None, loc))
     return rows
 
 
-def write(settings: Settings, rows: list[dict], requests_summary: list[dict]) -> Path:
+def write(settings: Settings, rows: list[dict], requests_summary: list[dict], name: str = "") -> Path:
     settings.catalog_dir.mkdir(parents=True, exist_ok=True)
     status = {
         "generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
@@ -90,10 +117,16 @@ def write(settings: Settings, rows: list[dict], requests_summary: list[dict]) ->
         "wishlist": requests_summary,
         "datasets": rows,
     }
-    out = settings.catalog_dir / "status.json"
-    out.write_text(json.dumps(status, indent=1))
-    with (settings.catalog_dir / "datasets.csv").open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=FIELDS)
-        w.writeheader()
-        w.writerows(rows)
+    status["name"] = name or "main"
+    out, csv_path = catalog_files(settings, name)
+    _atomic_write(out, json.dumps(status, indent=1))
+    _atomic_write(csv_path, rows_to_csv(rows))
     return out
+
+
+def rows_to_csv(rows: list[dict]) -> str:
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=FIELDS, extrasaction="ignore")
+    w.writeheader()
+    w.writerows(rows)
+    return buf.getvalue()

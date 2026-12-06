@@ -113,8 +113,22 @@ def _validate(n: int, r: dict) -> None:
             raise ValueError(f"{where}: bad 'members' value {spec!r} (use all, N, or a list)")
 
 
+def wishlist_path(path: Path | str | None = None) -> Path:
+    return Path(path or os.environ.get("CMIP7ARCH_WISHLIST", REPO_ROOT / "config" / "wishlist.yaml"))
+
+
+def wishlist_name(path: Path | str | None = None) -> str:
+    """Short name used for this wishlist's run lock and catalog files.
+    config/wishlist.yaml -> "" (the main wishlist, original file names);
+    config/wishlist_ocean.yaml -> "ocean"."""
+    stem = wishlist_path(path).stem
+    if stem == "wishlist":
+        return ""
+    return stem[len("wishlist_"):] if stem.startswith("wishlist_") else stem
+
+
 def load_wishlist(path: Path | None = None) -> list[Request]:
-    path = Path(path or os.environ.get("CMIP7ARCH_WISHLIST", REPO_ROOT / "config" / "wishlist.yaml"))
+    path = wishlist_path(path)
     w = yaml.safe_load(path.read_text()) or {}
     defaults = w.get("defaults") or {}
     out = []

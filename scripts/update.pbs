@@ -11,17 +11,21 @@
 # move retracted data aside, rebuild the catalog + website, and push to GitHub.
 #   submit by hand:  qsub scripts/update.pbs
 #   extra cmip7arch options (e.g. a dry run): qsub -v CMIP7ARCH_ARGS="--dry-run" scripts/update.pbs
+#   another wishlist (can run alongside the main one):
+#                    qsub -v CMIP7ARCH_WISHLIST=config/wishlist_ocean.yaml scripts/update.pbs
 set -u
 REPO=/glade/u/home/islas/python/CMIP7_hackathon_2027_DATA
 cd "$REPO"
 mkdir -p logs
-LOG=logs/update_$(date +%Y%m%d_%H%M)_${PBS_JOBID%%.*}.log
+WL=${CMIP7ARCH_WISHLIST:-config/wishlist.yaml}
+WLNAME=$(basename "$WL" .yaml); WLNAME=${WLNAME#wishlist}; WLNAME=${WLNAME#_}
+LOG=logs/update${WLNAME:+_$WLNAME}_$(date +%Y%m%d_%H%M)_${PBS_JOBID%%.*}.log
 
 echo "cmip7arch update on $(hostname), job ${PBS_JOBID:-interactive}" | tee "$LOG"
 # Stop starting new downloads well before the 24 h walltime so the run can finish cleanly
 # (install what verified, write catalog + site, release the lock, publish). The next run
 # continues where this one stopped.
-bin/cmip7arch update --refresh --max-hours ${CMIP7ARCH_MAX_HOURS:-22} ${CMIP7ARCH_ARGS:-} >> "$LOG" 2>&1
+bin/cmip7arch update --wishlist "$WL" --refresh --max-hours ${CMIP7ARCH_MAX_HOURS:-22} ${CMIP7ARCH_ARGS:-} >> "$LOG" 2>&1
 rc=$?
 echo "cmip7arch exit code $rc" | tee -a "$LOG"
 

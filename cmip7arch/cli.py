@@ -12,11 +12,12 @@ import os
 import signal
 import sys
 import time
+from pathlib import Path
 from dataclasses import asdict
 
 from . import archive, catalog, download, site, stac
 from .runlock import LockHeld, RunLock
-from .config import load_settings, load_wishlist
+from .config import load_settings, load_wishlist, wishlist_name, wishlist_path
 
 log = logging.getLogger("cmip7arch")
 
@@ -53,6 +54,10 @@ def main(argv=None):
     ap.add_argument("--max-hours", type=float, default=None,
                     help="for update: start no new downloads after this many hours, then finish "
                          "normally (catalog, site); the rest is fetched by the next run")
+    ap.add_argument("--wishlist", default=None,
+                    help="wishlist file (default config/wishlist.yaml, or $CMIP7ARCH_WISHLIST). Each "
+                         "wishlist has its own run lock and catalog, so different wishlists can run "
+                         "at the same time; the website shows all of them.")
     ap.add_argument("--no-site", action="store_true", help="don't rebuild the website")
     ap.add_argument("-v", "--verbose", action="store_true")
     a = ap.parse_args(argv)
@@ -67,9 +72,14 @@ def main(argv=None):
         print(site.build(settings))
         return 0
 
-    # Only one check/update at a time, across all nodes (see runlock.py)
+    if a.wishlist:
+        os.environ["CMIP7ARCH_WISHLIST"] = str(Path(a.wishlist).resolve())
+    a.name = wishlist_name()
+    log.info("wishlist: %s", wishlist_path())
+
+    # Only one check/update at a time per wishlist, across all nodes (see runlock.py)
     settings.archive_root.mkdir(parents=True, exist_ok=True)
-    lock = RunLock(settings.archive_root / ".cmip7arch.runlock")
+    lock = RunLock(settings.archive_root / (f".cmip7arch.{a.name}.runlock" if a.name else ".cmip7arch.runlock"))
     try:
         lock.acquire()
     except LockHeld as e:
@@ -124,8 +134,9 @@ def _run(a, settings):
             local = archive.scan_local(settings)
 
     errors = stats["errors"] if a.command == "update" else {}
-    rows = catalog.build_rows(settings, items, local, archive.scan_retracted(settings), errors)
-    out = catalog.write(settings, rows, [{k: v for k, v in asdict(r).items()} for r in reqs])
+    rows = catalog.build_rows(settings, items, local, archive.scan_retracted(settings), errors,
+                              reqs=reqs, name=a.name)
+    out = catalog.write(settings, rows, [{k: v for k, v in asdict(r).items()} for r in reqs], name=a.name)
     log.info("catalog written: %s", out)
     if not a.no_site:
         log.info("site written: %s", site.build(settings))

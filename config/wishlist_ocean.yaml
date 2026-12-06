@@ -1,0 +1,84 @@
+# CMIP7 ocean + sea-ice wishlist (monthly)
+# ----------------------------------------
+# Same format as wishlist.yaml (see the field notes there). This wishlist has its own
+# run lock and catalog, so it can be downloaded alongside the main wishlist:
+#   bin/cmip7arch update --wishlist config/wishlist_ocean.yaml
+#   qsub -v CMIP7ARCH_WISHLIST=config/wishlist_ocean.yaml scripts/update.pbs
+# Variables chosen from what hackathon participants asked for (Dec 2026); the number of
+# participants asking for each is in the comments.
+
+defaults:
+  region: glb
+  members:
+    default: all
+    piControl: 1
+  exclude_models:
+    - UKCM2a-0-HH    # high-res: >1 TB for the 2D fields alone, 2-5 TB per 3D field; skipped for now
+    # TEMPORARY: CanESM5-1 and CanESM6-0-MR are served by the same CCCma node that the main
+    # wishlist is still downloading from; remove these two lines once that has finished so
+    # we don't double our load on it.
+    - CanESM5-1
+    - CanESM6-0-MR
+
+requests:
+  # Ocean surface (2D)
+  - experiments: [historical, piControl, scen7-m]
+    frequency: mon
+    variables:
+      - tos_tavg-u-hxy-sea        # SST (~30)
+      - zos_tavg-u-hxy-sea        # sea-surface height (9)
+      - hfds_tavg-u-hxy-sea       # net downward surface heat flux (6)
+      - sos_tavg-u-hxy-sea        # sea-surface salinity (4)
+      - mlotst_tavg-u-hxy-sea     # mixed-layer depth (4)
+      - tauuo_tavg-u-hxy-sea      # ocean surface stress (2)
+      - tauvo_tavg-u-hxy-sea
+      - wfo_tavg-u-hxy-sea        # freshwater flux into the ocean (1)
+
+  # Sea ice (2D)
+  - experiments: [historical, piControl, scen7-m]
+    frequency: mon
+    variables:
+      - siconc_tavg-u-hxy-u       # sea-ice concentration (7, plus daily requests)
+      - sithick_tavg-u-hxy-si     # sea-ice thickness (3)
+
+  # Hemispheric sea-ice area, extent and volume (tiny; stored under SImon-nh / SImon-sh)
+  - experiments: [historical, piControl, scen7-m]
+    frequency: mon
+    region: nh
+    variables: [siarea_tavg-u-hm-u, siextent_tavg-u-hm-u, sivol_tavg-u-hm-u]
+  - experiments: [historical, piControl, scen7-m]
+    frequency: mon
+    region: sh
+    variables: [siarea_tavg-u-hm-u, siextent_tavg-u-hm-u, sivol_tavg-u-hm-u]
+
+  # Overturning streamfunction (AMOC; 4), on depth and density levels
+  - experiments: [historical, piControl, scen7-m]
+    frequency: mon
+    variables: ["msftm_tavg-*", "msfty_tavg-*"]
+
+  # Ocean interior (3D) temperature and salinity, plus upper-ocean depth averages
+  - experiments: [historical, piControl, scen7-m]
+    frequency: mon
+    variables:
+      - thetao_tavg-ol-hxy-sea        # potential temperature (8)
+      - so_tavg-ol-hxy-sea            # salinity (3)
+      - thetao_tavg-d300m-hxy-sea     # mean over upper 300 / 700 / 2000 m (small)
+      - thetao_tavg-d700m-hxy-sea
+      - thetao_tavg-d2000m-hxy-sea
+
+  # Ocean biogeochemistry
+  - experiments: [historical, piControl, scen7-m]
+    frequency: mon
+    variables:
+      - o2_tavg-ol-hxy-sea            # dissolved oxygen
+      - intpp_tavg-u-hxy-sea          # integrated net primary production
+      - zooc_tavg-ol-hxy-sea          # zooplankton carbon
+      - "expc_tavg-*"                 # particulate organic carbon flux (3D, 100 m, 1000 m)
+      - dissic_tavg-ol-hxy-sea        # dissolved inorganic carbon
+      - talk_tavg-ol-hxy-sea          # total alkalinity
+      - agessc_tavg-ol-hxy-sea        # sea-water age since surface contact
+
+  # Not yet: 3D currents (2 participants; ~2.3 TB each)
+  # - experiments: [historical, piControl, scen7-m]
+  #   frequency: mon
+  #   variables: [uo_tavg-ol-hxy-sea, vo_tavg-ol-hxy-sea, wo_tavg-ol-hxy-sea]

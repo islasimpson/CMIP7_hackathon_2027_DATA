@@ -7,6 +7,7 @@ from pathlib import Path
 
 from jinja2 import Environment
 
+from . import catalog
 from .config import Settings
 
 TEMPLATE = r"""<!doctype html>
@@ -46,7 +47,7 @@ input[type=search]{width:100%;max-width:360px;padding:7px 10px;border:1px solid 
 </head>
 <body><main>
 <h1>CMIP7 Data Holdings</h1>
-<p class="muted">What CMIP7 data is on ESGF for our wishlist, and what is already on GLADE at
+<p class="muted">What CMIP7 data is on ESGF for our wishlists, and what is already on GLADE at
 <code>{{ s.archive_root }}</code>. Updated {{ s.generated }}.</p>
 
 <div class="cards">
@@ -130,8 +131,23 @@ def _hsize(n: float) -> str:
 
 
 def build(settings: Settings) -> Path:
-    status = json.loads((settings.catalog_dir / "status.json").read_text())
-    rows = status["datasets"]
+    # One catalog per wishlist (catalog/status*.json); the site shows them all together.
+    cats = []
+    for f in catalog.all_status_files(settings):
+        try:
+            cats.append(json.loads(f.read_text()))
+        except ValueError:
+            continue                         # being rewritten by a concurrent run; skip
+    status = dict(cats[0]) if cats else {"archive_root": str(settings.archive_root),
+                                          "stac_url": settings.stac_url, "generated": "never"}
+    status["generated"] = max((c.get("generated", "") for c in cats), default="never")
+    merged: dict = {}
+    for c in cats:
+        for r in c["datasets"]:
+            k = (r["experiment"], r["table"], r["variable"], r["source_id"], r["member"], r["grid"], r["status"] == "retracted")
+            if k not in merged or merged[k]["status"] == "local-only":
+                merged[k] = r
+    rows = list(merged.values())
     live = [r for r in rows if r["status"] != "retracted"]
 
     experiments = sorted({r["experiment"] for r in live})
@@ -180,6 +196,7 @@ def build(settings: Settings) -> Path:
     settings.site_dir.mkdir(parents=True, exist_ok=True)
     out = settings.site_dir / "index.html"
     out.write_text(html)
-    (settings.site_dir / "datasets.csv").write_text((settings.catalog_dir / "datasets.csv").read_text())
+    (settings.site_dir / "datasets.csv").write_text(catalog.rows_to_csv(
+        sorted(rows, key=lambda r: (r["experiment"], r["table"], r["variable"], r["source_id"], r["member"]))))
     (settings.site_dir / ".nojekyll").touch()
     return out
