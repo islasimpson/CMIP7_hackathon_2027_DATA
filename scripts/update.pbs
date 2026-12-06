@@ -11,13 +11,13 @@
 # move retracted data aside, rebuild the catalog + website, and push to GitHub.
 #   submit by hand:  qsub scripts/update.pbs
 #   extra cmip7arch options (e.g. a dry run): qsub -v CMIP7ARCH_ARGS="--dry-run" scripts/update.pbs
-#   another wishlist (can run alongside the main one):
-#                    qsub -v CMIP7ARCH_WISHLIST=config/wishlist_ocean.yaml scripts/update.pbs
+#   By default all wishlists (config/wishlist*.yaml) are done together in one run.
+#   Just one wishlist:  qsub -v CMIP7ARCH_WISHLIST=config/wishlist_ocean.yaml scripts/update.pbs
 set -u
 REPO=/glade/u/home/islas/python/CMIP7_hackathon_2027_DATA
 cd "$REPO"
 mkdir -p logs
-WL=${CMIP7ARCH_WISHLIST:-config/wishlist.yaml}
+WL=${CMIP7ARCH_WISHLIST:-all}       # "all" = every config/wishlist*.yaml in one run
 WLNAME=$(basename "$WL" .yaml); WLNAME=${WLNAME#wishlist}; WLNAME=${WLNAME#_}
 LOG=logs/update${WLNAME:+_$WLNAME}_$(date +%Y%m%d_%H%M)_${PBS_JOBID%%.*}.log
 

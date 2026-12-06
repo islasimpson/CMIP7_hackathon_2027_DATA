@@ -1,0 +1,24 @@
+# Fixed (time-independent) fields: grid-cell areas, land/sea masks, ocean depth, ...
+# ---------------------------------------------------------------------------------
+# Needed for area-weighted averages and masking. They are published for every member but
+# are the same for all members of a model, so one member per model and experiment is enough.
+# Stored under fx/ (atmosphere and land grids) and Ofx/ (ocean grid), as in CMIP6.
+
+defaults:
+  region: glb
+  members: 1
+
+requests:
+  - experiments: [historical, piControl, scen7-m, amip, abrupt-4xCO2, 1pctCO2]
+    frequency: fx
+    variables:
+      - areacella_ti-u-hxy-u      # atmosphere grid-cell area
+      - sftlf_ti-u-hxy-u          # land area fraction
+      - orog_ti-u-hxy-u           # surface altitude
+      - sftgif_ti-u-hxy-u         # land ice (glacier) fraction
+      - areacello_ti-u-hxy-u      # ocean grid-cell area
+      - sftof_ti-u-hxy-u          # sea area fraction
+      - deptho_ti-u-hxy-sea       # ocean depth
+      - basin_ti-u-hxy-u          # ocean basin mask
+      - thkcello_ti-ol-hxy-sea    # ocean layer thickness
+      - volcello_ti-ol-hxy-sea    # ocean grid-cell volume

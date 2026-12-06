@@ -8,7 +8,7 @@ import shutil
 import threading
 import time
 from collections import defaultdict
-from concurrent.futures import ThreadPoolExecutor, as_completed
+import queue
 from pathlib import Path
 
 import requests
@@ -52,19 +52,11 @@ def _host_slot(host: str, settings: Settings) -> threading.BoundedSemaphore:
         return _host_sems[host]
 
 
-def _interleave_by_host(jobs: list) -> list:
-    """Round-robin jobs across data nodes so the per-node limit doesn't idle the workers."""
-    by_host = defaultdict(list)
-    for job in jobs:
-        by_host[job[1].urls[0].split("/")[2]].append(job)
-    queues = list(by_host.values())
-    out = []
-    while queues:
-        for q in list(queues):
-            out.append(q.pop(0))
-            if not q:
-                queues.remove(q)
-    return out
+FREQ_ORDER = {"fx": 0, "mon": 1, "day": 2}
+
+
+def _host(f: RemoteFile) -> str:
+    return f.urls[0].split("/")[2].split(":")[0]
 
 
 class Deferred(Exception):
@@ -72,7 +64,12 @@ class Deferred(Exception):
 
 
 def fetch_file(rf: RemoteFile, dest: Path, settings: Settings, deadline: float | None = None) -> str:
-    """Download rf to dest (via dest.part), verify, return sha256. Reuses a verified dest."""
+    """Download rf to dest (via dest.part), verify, return sha256. Reuses a verified dest.
+
+    An interrupted download leaves dest.part behind; the next attempt (in this run or a
+    later one) asks the server for the rest with an HTTP Range request instead of starting
+    again. Content is always verified against the published size and sha256 at the end,
+    and a .part that turns out wrong is discarded."""
     ok, digest = _verify(dest, rf)
     if ok:
         return digest
@@ -94,30 +91,49 @@ def fetch_file(rf: RemoteFile, dest: Path, settings: Settings, deadline: float |
                 if not verify:
                     log.info("  %s: fetching from %s without SSL certificate verification "
                              "(insecure_ssl_hosts); integrity checked by sha256", rf.name, host)
-                h = hashlib.sha256()
+                have = part.stat().st_size if part.exists() else 0
+                if rf.size is not None and have >= rf.size:
+                    part.unlink()                 # complete-but-unverified or oversized: start over
+                    have = 0
+                headers = {"User-Agent": "cmip7arch"}
+                if have:
+                    headers["Range"] = f"bytes={have}-"
                 with _host_slot(host, settings), \
                         requests.get(url, stream=True, timeout=settings.download_timeout, verify=verify,
-                                     headers={"User-Agent": "cmip7arch"}) as r:
+                                     headers=headers) as r:
                     r.raise_for_status()
-                    with part.open("wb") as f:
+                    h = hashlib.sha256()
+                    if have and r.status_code == 206 and \
+                            r.headers.get("Content-Range", "").startswith(f"bytes {have}-"):
+                        log.info("  %s: resuming at %.0f MB", rf.name, have / 2**20)
+                        with part.open("rb") as f:          # hash what we already have
+                            for b in iter(lambda: f.read(CHUNK), b""):
+                                h.update(b)
+                        mode = "ab"
+                    else:
+                        mode = "wb"                         # server ignored Range: start over
+                    with part.open(mode) as f:
                         for b in r.iter_content(CHUNK):
                             f.write(b)
                             h.update(b)
                 digest = h.hexdigest()
                 if rf.size is not None and part.stat().st_size != rf.size:
+                    size = part.stat().st_size
+                    part.unlink(missing_ok=True)
                     bad_urls.add(url)
-                    raise IOError(f"size mismatch {part.stat().st_size} != {rf.size}")
+                    raise IOError(f"size mismatch {size} != {rf.size}")
                 if rf.sha256 and digest != rf.sha256:
+                    part.unlink(missing_ok=True)
                     bad_urls.add(url)
                     raise IOError("checksum mismatch")
                 if not verify and digest != rf.sha256:  # belt and braces: never accept unverified
+                    part.unlink(missing_ok=True)
                     raise IOError("unverified download without checksum")
                 part.replace(dest)
                 return digest
-            except Exception as e:  # noqa: BLE001 - try next mirror / retry
+            except Exception as e:  # noqa: BLE001 - try next mirror / retry; keep .part to resume
                 last_err = e
                 log.warning("  %s from %s failed: %s", rf.name, url.split("/")[2], e)
-                part.unlink(missing_ok=True)
         if len(bad_urls) == len(rf.urls):
             break                     # every source serves wrong content
         if deadline and time.time() > deadline:
@@ -160,7 +176,7 @@ def _install(item: PlanItem, settings: Settings, staged: dict[str, tuple[Path, s
 
 
 def run(items: list[PlanItem], settings: Settings, dry_run: bool = False,
-        deadline: float | None = None) -> dict:
+        deadline: float | None = None, exp_order: dict | None = None) -> dict:
     """Download everything pending. Each dataset is installed as soon as all its files have
     verified, so an interrupted run keeps what it finished. After `deadline` (epoch seconds)
     no new downloads are started; those files are left for the next run."""
@@ -177,7 +193,18 @@ def run(items: list[PlanItem], settings: Settings, dry_run: bool = False,
             if local_row and f.sha256 and local_row.sha256 == f.sha256:
                 continue
             jobs.append((it, f))
-    jobs = _interleave_by_host(jobs)
+    # Breadth first: every model's first member of every requested variable before anyone's
+    # second member, and so on. Within a round: experiments by settings.experiment_priority
+    # (then wishlist order), and within an experiment fixed fields, monthly, daily, the rest.
+    # (Each data node works through its own part of this list in order.)
+    order = {it.relpath: n for n, it in enumerate(todo)}
+    prio = {e: n for n, e in enumerate(settings.experiment_priority)}
+    exp_order = exp_order or {}
+
+    def exp_key(e):
+        return (prio.get(e, len(prio)), exp_order.get(e, 99))
+    jobs.sort(key=lambda j: (j[0].rank, exp_key(j[0].remote.experiment),
+                             FREQ_ORDER.get(j[0].remote.frequency, 9), order[j[0].relpath]))
     stats["files"] = len(jobs)
     stats["bytes"] = sum(f.size or 0 for _, f in jobs)
     if dry_run:
@@ -207,31 +234,53 @@ def run(items: list[PlanItem], settings: Settings, dry_run: bool = False,
         if remaining[it.relpath] == 0:
             install(it)
 
-    with ThreadPoolExecutor(settings.download_workers) as pool:
-        futs = {}
-        for it, f in jobs:
-            dest = settings.incoming_dir / it.relpath / f"v{it.remote.version}" / f.name
-            futs[pool.submit(fetch_file, f, dest, settings, deadline)] = (it, f, dest)
-        for n, fut in enumerate(as_completed(futs), 1):
-            it, f, dest = futs[fut]
-            remaining[it.relpath] -= 1
+    # One queue per data node, each worked by as many threads as that node's limit, so a
+    # slow node never ties up workers that could be fetching from another.
+    queues: dict[str, list] = defaultdict(list)
+    for it, f in jobs:
+        dest = settings.incoming_dir / it.relpath / f"v{it.remote.version}" / f.name
+        queues[_host(f)].append((it, f, dest))
+    results: queue.Queue = queue.Queue()
+
+    def worker(q: list) -> None:
+        while True:
             try:
-                digest = fut.result()
-                staged[it.relpath][f.name] = (dest, digest)
-                log.info("[%d/%d] ok  %s", n, len(futs), f.name)
-            except Deferred:
-                deferred.add(it.relpath)
-                stats["deferred"] += 1
-            except Exception as e:  # noqa: BLE001
-                failed.add(it.relpath)
-                stats["errors"].setdefault(it.relpath, []).append(f"{f.name}: {e}")
-                stats["failed"].append(f"{f.name}: {e}")
-                log.error("[%d/%d] FAILED %s: %s", n, len(futs), f.name, e)
-            if remaining[it.relpath] == 0:
-                if it.relpath in failed:
-                    log.error("not installing %s (download failures; will retry next run)", it.relpath)
-                elif it.relpath not in deferred:
-                    install(it)
+                it, f, dest = q.pop(0)
+            except IndexError:
+                return
+            try:
+                results.put((it, f, dest, fetch_file(f, dest, settings, deadline), None))
+            except BaseException as e:  # noqa: BLE001
+                results.put((it, f, dest, None, e))
+
+    log.info("downloading from %d data nodes: %s", len(queues),
+             ", ".join(f"{h} ({len(q)} files)" for h, q in sorted(queues.items(), key=lambda x: -len(x[1]))))
+    threads = []
+    for host, q in queues.items():
+        for _ in range(settings.host_limits.get(host, settings.max_per_host)):
+            t = threading.Thread(target=worker, args=(q,), daemon=True, name=f"dl-{host}")
+            t.start()
+            threads.append(t)
+
+    for n in range(1, len(jobs) + 1):
+        it, f, dest, digest, err = results.get()
+        remaining[it.relpath] -= 1
+        if err is None:
+            staged[it.relpath][f.name] = (dest, digest)
+            log.info("[%d/%d] ok  %s", n, len(jobs), f.name)
+        elif isinstance(err, Deferred):
+            deferred.add(it.relpath)
+            stats["deferred"] += 1
+        else:
+            failed.add(it.relpath)
+            stats["errors"].setdefault(it.relpath, []).append(f"{f.name}: {err}")
+            stats["failed"].append(f"{f.name}: {err}")
+            log.error("[%d/%d] FAILED %s: %s", n, len(jobs), f.name, err)
+        if remaining[it.relpath] == 0:
+            if it.relpath in failed:
+                log.error("not installing %s (download failures; will retry next run)", it.relpath)
+            elif it.relpath not in deferred:
+                install(it)
     if stats["deferred"]:
         log.warning("time limit reached: %d files in %d datasets left for the next run",
                     stats["deferred"], len(deferred - failed))

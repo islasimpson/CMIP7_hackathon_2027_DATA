@@ -17,7 +17,7 @@ from dataclasses import asdict
 
 from . import archive, catalog, download, site, stac
 from .runlock import LockHeld, RunLock
-from .config import load_settings, load_wishlist, wishlist_name, wishlist_path
+from .config import all_wishlists, load_settings, load_wishlist, wishlist_name, wishlist_path
 
 log = logging.getLogger("cmip7arch")
 
@@ -54,10 +54,12 @@ def main(argv=None):
     ap.add_argument("--max-hours", type=float, default=None,
                     help="for update: start no new downloads after this many hours, then finish "
                          "normally (catalog, site); the rest is fetched by the next run")
-    ap.add_argument("--wishlist", default=None,
-                    help="wishlist file (default config/wishlist.yaml, or $CMIP7ARCH_WISHLIST). Each "
-                         "wishlist has its own run lock and catalog, so different wishlists can run "
-                         "at the same time; the website shows all of them.")
+    ap.add_argument("--wishlist", action="append", default=None,
+                    help="wishlist file; repeat for several, or 'all' for config/wishlist*.yaml "
+                         "(default config/wishlist.yaml, or $CMIP7ARCH_WISHLIST). Several wishlists "
+                         "in one run share one download queue per data node (so per-node limits "
+                         "are real totals) and are downloaded breadth-first together; each still "
+                         "gets its own catalog and run lock.")
     ap.add_argument("--no-site", action="store_true", help="don't rebuild the website")
     ap.add_argument("-v", "--verbose", action="store_true")
     a = ap.parse_args(argv)
@@ -72,59 +74,92 @@ def main(argv=None):
         print(site.build(settings))
         return 0
 
-    if a.wishlist:
-        os.environ["CMIP7ARCH_WISHLIST"] = str(Path(a.wishlist).resolve())
-    a.name = wishlist_name()
-    log.info("wishlist: %s", wishlist_path())
+    if not a.wishlist:
+        a.wishlists = [wishlist_path()]
+    elif a.wishlist == ["all"]:
+        a.wishlists = all_wishlists()
+    else:
+        a.wishlists = [Path(w).resolve() for w in a.wishlist]
+    for w in a.wishlists:
+        log.info("wishlist: %s", w)
 
-    # Only one check/update at a time per wishlist, across all nodes (see runlock.py)
+    # One check/update at a time per wishlist, across all nodes (see runlock.py). A run over
+    # several wishlists holds all their locks.
     settings.archive_root.mkdir(parents=True, exist_ok=True)
-    lock = RunLock(settings.archive_root / (f".cmip7arch.{a.name}.runlock" if a.name else ".cmip7arch.runlock"))
-    try:
-        lock.acquire()
-    except LockHeld as e:
-        log.error("%s", e)
-        return 4
+    locks = []
+    for w in a.wishlists:
+        name = wishlist_name(w)
+        lock = RunLock(settings.archive_root / (f".cmip7arch.{name}.runlock" if name else ".cmip7arch.runlock"))
+        try:
+            lock.acquire()
+        except LockHeld as e:
+            log.error("%s", e)
+            for held in locks:
+                held.release()
+            return 4
+        locks.append(lock)
 
-    # PBS sends SIGTERM at the walltime limit (and qdel): drop the lock before going, so the
+    def release_all():
+        for held in locks:
+            held.release()
+
+    # PBS sends SIGTERM at the walltime limit (and qdel): drop the locks before going, so the
     # next job in a chain can start. (Download threads can't be unwound cleanly; partial
-    # files are discarded and verified staged files are reused by the next run.)
+    # files are kept and resumed by the next run.)
     def _term(signum, _frame):
         log.error("terminated (signal %d); releasing run lock", signum)
-        lock.release()
+        release_all()
         os._exit(143)
     signal.signal(signal.SIGTERM, _term)
     try:
         return _run(a, settings)
     finally:
-        lock.release()
+        release_all()
 
 
 def _run(a, settings):
+    wls = []                                   # (name, requests) per wishlist
     try:
-        reqs = load_wishlist()
+        for w in a.wishlists:
+            wls.append((wishlist_name(w), load_wishlist(w)))
     except ValueError as e:
         log.error("%s", e)
         return 2
+    all_reqs = [r for _, reqs in wls for r in reqs]
     try:
-        remote = _query(settings, reqs, refresh=a.refresh)
+        remote = _query(settings, all_reqs, refresh=a.refresh)   # one index pass for everything
     except stac.IndexUnavailable as e:
         # Don't write a partial catalog/site or act on incomplete information.
         log.error("%s\nNothing was changed; try again later.", e)
         return 3
     local = archive.scan_local(settings)
-    items = archive.plan(settings, reqs, remote, local)
-    log.info("plan: %s", _summary(items))
+    plans = []
+    for name, reqs in wls:
+        items = archive.plan(settings, reqs, remote, local)
+        log.info("plan%s: %s", f" [{name}]" if name else "", _summary(items))
+        plans.append((name, reqs, items))
+    # Combined work list (a dataset wanted by two wishlists is fetched once)
+    combined, seen = [], set()
+    for _, _, items in plans:
+        for it in items:
+            if it.relpath not in seen:
+                seen.add(it.relpath)
+                combined.append(it)
 
+    errors = {}
     if a.command == "update":
         deadline = time.time() + a.max_hours * 3600 if a.max_hours else None
-        stats = download.run(items, settings, dry_run=a.dry_run, deadline=deadline)
+        exp_order: dict = {}
+        for r in all_reqs:
+            for e in r.experiments:
+                exp_order.setdefault(e, len(exp_order))
+        stats = download.run(combined, settings, dry_run=a.dry_run, deadline=deadline, exp_order=exp_order)
         log.info("%s %d files (%s) for %d datasets; %d datasets installed",
                  "would fetch" if a.dry_run else "attempted", stats["files"], _gb(stats["bytes"]),
                  stats["datasets"], stats["installed"])
         if stats.get("deferred"):
             log.info("%d files deferred to the next run (time limit)", stats["deferred"])
-        moved = download.move_retracted(items, settings, dry_run=a.dry_run)
+        moved = download.move_retracted(combined, settings, dry_run=a.dry_run)
         if moved:
             log.warning("%s %d retracted datasets", "would move" if a.dry_run else "moved", len(moved))
         if stats.get("failed"):
@@ -132,15 +167,16 @@ def _run(a, settings):
                       "\n  ".join(stats["failed"][:20]))
         if not a.dry_run:
             local = archive.scan_local(settings)
+        errors = stats["errors"]
 
-    errors = stats["errors"] if a.command == "update" else {}
-    rows = catalog.build_rows(settings, items, local, archive.scan_retracted(settings), errors,
-                              reqs=reqs, name=a.name)
-    out = catalog.write(settings, rows, [{k: v for k, v in asdict(r).items()} for r in reqs], name=a.name)
-    log.info("catalog written: %s", out)
+    retracted = archive.scan_retracted(settings)
+    for name, reqs, items in plans:
+        rows = catalog.build_rows(settings, items, local, retracted, errors, reqs=reqs, name=name)
+        out = catalog.write(settings, rows, [{k: v for k, v in asdict(r).items()} for r in reqs], name=name)
+        log.info("catalog written: %s", out)
     if not a.no_site:
         log.info("site written: %s", site.build(settings))
-    pending = [i for i in items if i.status in ("new", "update", "incomplete")]
+    pending = [i for i in combined if i.status in ("new", "update", "incomplete")]
     if a.command == "check" and pending:
         n = sum(len(i.missing) for i in pending)
         b = sum(f.size or 0 for i in pending for f in i.missing)

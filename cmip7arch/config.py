@@ -25,11 +25,12 @@ class Settings:
     max_per_host: int
     host_limits: dict
     download_retry_waits: list
-    download_workers: int
     download_retries: int
     download_timeout: int
     insecure_ssl_hosts: set
     realm_prefix: dict
+    table_names: dict
+    experiment_priority: list
     catalog_dir: Path
     site_dir: Path
 
@@ -51,11 +52,12 @@ def load_settings(path: Path | None = None) -> Settings:
         max_per_host=int(s.get("max_per_host", 2)),
         host_limits={k: int(v) for k, v in (s.get("host_limits") or {}).items()},
         download_retry_waits=[int(x) for x in (s.get("download_retry_waits") or [60, 120, 240, 420])],
-        download_workers=int(s.get("download_workers", 4)),
         download_retries=int(s.get("download_retries", 3)),
         download_timeout=int(s.get("download_timeout", 300)),
         insecure_ssl_hosts=set(s.get("insecure_ssl_hosts") or []),
         realm_prefix=s.get("realm_prefix", {}),
+        table_names=s.get("table_names") or {},
+        experiment_priority=list(s.get("experiment_priority") or []),
         catalog_dir=REPO_ROOT / s.get("catalog_dir", "catalog"),
         site_dir=REPO_ROOT / s.get("site_dir", "docs"),
     )
@@ -111,6 +113,12 @@ def _validate(n: int, r: dict) -> None:
         if not (spec == "all" or (isinstance(spec, int) and spec > 0)
                 or (isinstance(spec, list) and all(isinstance(x, str) for x in spec))):
             raise ValueError(f"{where}: bad 'members' value {spec!r} (use all, N, or a list)")
+
+
+def all_wishlists() -> list[Path]:
+    """config/wishlist.yaml first, then the other config/wishlist_*.yaml files."""
+    d = REPO_ROOT / "config"
+    return [d / "wishlist.yaml"] + sorted(d.glob("wishlist_*.yaml"))
 
 
 def wishlist_path(path: Path | str | None = None) -> Path:

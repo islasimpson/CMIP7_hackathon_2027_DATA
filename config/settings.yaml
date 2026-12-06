@@ -21,14 +21,15 @@ stac_page_limit: 100
 stac_min_interval: 2.0
 stac_cache_hours: 6
 
-# Parallel HTTPS downloads (total), and at most max_per_host at once from any one
-# data node.
-download_workers: 4
+# Simultaneous HTTPS downloads from each data node (each node has its own queue, so
+# a slow node never holds up the others). max_per_host is the default; host_limits
+# overrides it per node. If a node starts dropping connections or refusing us,
+# lower its limit here.
 max_per_host: 2
-# Per-node overrides of max_per_host. CEDA drops TLS connections when busy, so
-# only one download at a time from it.
 host_limits:
-  esgf.ceda.ac.uk: 1
+  esgf.ceda.ac.uk: 2          # was 1 (Nov 2026: TLS drops at 2); retried at 2 in Dec 2026
+  crd-esgf-drc.ec.gc.ca: 3    # CCCma: ~1 MB/s per connection, so more streams help
+  esgf.nci.org.au: 3          # NCI: slow per connection; interrupted files now resume
 # Attempts per file, and the waits (seconds) between attempts: ~14 min in total,
 # so a node that is briefly throttling us has time to recover.
 download_retries: 5
@@ -44,6 +45,17 @@ insecure_ssl_hosts:
 
 # CMIP6-style "table" folder names are built as <realm prefix><frequency>,
 # e.g. atmos + mon -> Amon, ocean + mon -> Omon, seaIce + day -> SIday.
+# Download order. Everything is fetched breadth-first: every model's first member of
+# everything, then second members, and so on. Within each round, experiments go in this
+# order (unlisted ones last), and within an experiment: fixed fields, monthly, daily, other.
+experiment_priority: [historical, scen7-m, amip, abrupt-4xCO2, 1pctCO2, piControl]
+
+# Table folder names that differ from <prefix><frequency>, to match the CMIP6 archive
+table_names:
+  Aday: day
+  Afx: fx
+  Lfx: fx
+
 realm_prefix:
   atmos: A
   atmosChem: AER

@@ -33,6 +33,7 @@ INFO_HEADER = (
 def table_name(settings: Settings, realm: str, frequency: str, region: str = "glb") -> str:
     prefix = settings.realm_prefix.get(realm, realm)
     t = f"{prefix}{frequency}"
+    t = settings.table_names.get(t, t)      # CMIP6 names, e.g. Aday -> day, Afx/Lfx -> fx
     return t if region in ("glb", "", None) else f"{t}-{region}"
 
 
@@ -135,6 +136,7 @@ class PlanItem:
     remote: RemoteDataset | None   # dataset version we want locally (None for retracted)
     local: LocalDataset | None
     missing: list = field(default_factory=list)   # RemoteFile objects to fetch
+    rank: int = 0                  # 0 = this model's first member for this variable/experiment, 1 = second, ...
 
 
 def plan(settings: Settings, requests_: list[Request], remote_all: list[RemoteDataset],
@@ -146,6 +148,7 @@ def plan(settings: Settings, requests_: list[Request], remote_all: list[RemoteDa
         by_base.setdefault(ds.base_id, []).append(ds)
 
     wanted: dict[Path, RemoteDataset] = {}
+    rank: dict[Path, int] = {}
     retracted_versions: dict[Path, set[str]] = {}
     for req in requests_:
         cand: dict[tuple, list[RemoteDataset]] = {}
@@ -170,25 +173,27 @@ def plan(settings: Settings, requests_: list[Request], remote_all: list[RemoteDa
                 dss = dss[:sel]
             elif isinstance(sel, list):
                 dss = [d for d in dss if d.member in sel]
-            for d in dss:
-                wanted[dataset_relpath(settings, d)] = d
+            for i, d in enumerate(dss):
+                rel = dataset_relpath(settings, d)
+                wanted[rel] = d
+                rank[rel] = min(i, rank.get(rel, i))
 
     items: list[PlanItem] = []
     for rel, ds in sorted(wanted.items()):
         loc = local.get(rel)
         if loc is None:
-            items.append(PlanItem("new", rel, ds, None, list(ds.files)))
+            items.append(PlanItem("new", rel, ds, None, list(ds.files), rank[rel]))
             continue
         lv = loc.version
         if lv is None or lv < ds.version:
-            items.append(PlanItem("update", rel, ds, loc, list(ds.files)))
+            items.append(PlanItem("update", rel, ds, loc, list(ds.files), rank[rel]))
             continue
         missing = []
         for f in ds.files:
             row = loc.files.get(f.name)
             if row is None or (f.sha256 and row.sha256 != f.sha256):
                 missing.append(f)
-        items.append(PlanItem("incomplete" if missing else "ok", rel, ds, loc, missing))
+        items.append(PlanItem("incomplete" if missing else "ok", rel, ds, loc, missing, rank[rel]))
 
     # Local datasets whose version has been retracted on ESGF and have no valid replacement
     for rel, loc in sorted(local.items()):

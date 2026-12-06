@@ -1,9 +1,8 @@
 # CMIP7 ocean + sea-ice wishlist (monthly)
 # ----------------------------------------
 # Same format as wishlist.yaml (see the field notes there). This wishlist has its own
-# run lock and catalog, so it can be downloaded alongside the main wishlist:
-#   bin/cmip7arch update --wishlist config/wishlist_ocean.yaml
-#   qsub -v CMIP7ARCH_WISHLIST=config/wishlist_ocean.yaml scripts/update.pbs
+# catalog and run lock, and appears as its own sections on the website. By default all
+# wishlists are downloaded together (bin/cmip7arch update --wishlist all).
 # Variables chosen from what hackathon participants asked for (Dec 2026); the number of
 # participants asking for each is in the comments.
 
@@ -14,11 +13,6 @@ defaults:
     piControl: 1
   exclude_models:
     - UKCM2a-0-HH    # high-res: >1 TB for the 2D fields alone, 2-5 TB per 3D field; skipped for now
-    # TEMPORARY: CanESM5-1 and CanESM6-0-MR are served by the same CCCma node that the main
-    # wishlist is still downloading from; remove these two lines once that has finished so
-    # we don't double our load on it.
-    - CanESM5-1
-    - CanESM6-0-MR
 
 requests:
   # Ocean surface (2D)

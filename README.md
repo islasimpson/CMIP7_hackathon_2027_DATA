@@ -32,7 +32,9 @@ CMIP7/historical/Amon/tas_tavg-h2m-hxy-u/CanESM6-0-MR/r1i1p1f1/g150/tas_tavg-h2m
 bin/cmip7arch check              # query ESGF, compare with the archive, update catalog + website
 bin/cmip7arch update --dry-run   # show what would be downloaded / moved
 bin/cmip7arch update             # download new + updated data, move retracted data aside
-bin/cmip7arch site               # rebuild docs/index.html from catalog/status.json
+bin/cmip7arch update --wishlist all                   # every config/wishlist*.yaml in one run
+bin/cmip7arch update --wishlist config/wishlist_ocean.yaml   # just one wishlist
+bin/cmip7arch site               # rebuild docs/index.html from all catalog/status*.json
 ```
 
 `bin/cmip7arch` uses the NCAR NPL conda environment
@@ -48,18 +50,26 @@ After an `update`, run `scripts/publish_site.sh` to commit and push `catalog/` a
 Large downloads are better run on a Casper compute node than on a login node:
 
 ```bash
-qsub scripts/update.pbs                                  # update --refresh, then publish the site
+qsub scripts/update.pbs                                  # all wishlists, --refresh, then publish the site
 qsub -v CMIP7ARCH_ARGS="--dry-run" scripts/update.pbs    # just report what would be fetched
+qsub -v CMIP7ARCH_WISHLIST=config/wishlist_ocean.yaml scripts/update.pbs   # one wishlist
+j=$(qsub scripts/update.pbs); qsub -W depend=afterany:$j scripts/update.pbs  # chain two days
 ```
 
-The job is charged to project P04010022 and logs to `logs/update_<date>.log`. Only one
-`check`/`update` can run at a time (lock file `CMIP7/.cmip7arch.lock`); a second one exits
-straight away.
+The job is charged to project P04010022 and logs to `logs/update_<wishlist>_<date>_<jobid>.log`.
+It stops starting new downloads after 22 h (`CMIP7ARCH_MAX_HOURS`), then installs what
+verified, writes the catalogs and website and pushes them; the next job carries on.
+Each wishlist has a run lock (`CMIP7/.cmip7arch[.<name>].runlock`); a run that would
+overlap one already running exits straight away (code 4).
 
 Index results are cached for 6 hours in `.cache/` (so `check` then `update` queries ESGF
 once); add `--refresh` to force a fresh query.
 
-## What to download: `config/wishlist.yaml`
+## What to download: `config/wishlist*.yaml`
+
+`config/wishlist.yaml` is the main (monthly atmosphere) list; `wishlist_ocean.yaml`,
+`wishlist_daily.yaml` and `wishlist_fx.yaml` (grid areas, masks) follow the same format.
+Each wishlist gets its own catalog (`catalog/status_<name>.json`) and website sections.
 
 ```yaml
 defaults:
@@ -77,8 +87,8 @@ requests:
     exclude_models: [SomeModel]
 ```
 
-Archive-wide settings (paths, ESGF index URL, number of parallel downloads) are in
-`config/settings.yaml`.
+Archive-wide settings (paths, ESGF index URL, connections per data node, download order)
+are in `config/settings.yaml`.
 
 ## How it works
 
@@ -86,8 +96,15 @@ Archive-wide settings (paths, ESGF index URL, number of parallel downloads) are 
   covers every data node. Each dataset version carries `latest`/`retracted` flags and
   per-file sizes and sha256 checksums.
 * **Download:** HTTPS from the data node in the index (falling back to listed mirrors),
-  verified against size and sha256, staged in `incoming/` and only moved into the archive
-  once every file of the dataset has verified.
+  verified against size and sha256, staged in `incoming/` and moved into the archive as
+  soon as every file of that dataset has verified. Each data node has its own queue and
+  connection limit (`host_limits`), so a slow node doesn't hold up the others; interrupted
+  files resume where they stopped (HTTP Range), in the same run or the next.
+* **Order:** breadth-first. Every model's first member of everything is fetched before any
+  second member, and so on; within a round, experiments follow `experiment_priority` and
+  fixed fields come before monthly before daily. So whatever has arrived at any moment
+  covers as many models and variables as possible, and newly published models jump ahead
+  of extra members of models we already have.
 * **Catalog:** `catalog/status.json` and `catalog/datasets.csv` list every wishlist dataset
   with status `downloaded`, `available`, `outdated`, `incomplete`, `retracted` or `local-only`,
   plus any download error. The website is generated from these.
@@ -98,7 +115,7 @@ Archive-wide settings (paths, ESGF index URL, number of parallel downloads) are 
 bin/cmip7arch        wrapper script
 cmip7arch/           python package (stac.py search, archive.py layout/planning,
                      download.py, catalog.py, site.py, cli.py)
-config/              wishlist.yaml, settings.yaml
-catalog/             generated status.json / datasets.csv
+config/              wishlist*.yaml, settings.yaml
+catalog/             generated status[_<wishlist>].json / datasets[_<wishlist>].csv
 docs/                generated website (GitHub Pages)
 ```

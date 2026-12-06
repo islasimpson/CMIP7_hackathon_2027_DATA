@@ -34,7 +34,7 @@ defaults:
 
 requests:
   # Near-surface air temperature
-  - experiments: [historical, piControl, scen7-m]
+  - experiments: [historical, piControl, scen7-m, amip, abrupt-4xCO2, 1pctCO2]
     frequency: mon
     variables:
       - tas_tavg-h2m-hxy-u        # monthly mean (CMIP6 Amon/tas)
@@ -43,14 +43,14 @@ requests:
       - ts_tavg-u-hxy-u           # monthly mean surface temperature
 
   # Single level hydrological quantities 
-  - experiments: [historical, piControl, scen7-m]
+  - experiments: [historical, piControl, scen7-m, amip]
     frequency: mon
     variables: [ pr_tavg-u-hxy-u, huss_tavg-h2m-hxy-u, hurs_tavg-h2m-hxy-u,
                  evspsbl_tavg-u-hxy-u, prc_tavg-u-hxy-u, prsn_tavg-u-hxy-u,
                  prw_tavg-u-hxy-u ]
 
   # TOA and surface radiative fluxes, latent and sensible heat fluxes
-  - experiments: [historical, piControl, scen7-m]
+  - experiments: [historical, piControl, scen7-m, amip, abrupt-4xCO2, 1pctCO2]
     frequency: mon
     variables: [rsdt_tavg-u-hxy-u, rsut_tavg-u-hxy-u, rlut_tavg-u-hxy-u,
                 rsutcs_tavg-u-hxy-u, rlutcs_tavg-u-hxy-u, rtmt_tavg-u-hxy-u,
@@ -59,18 +59,18 @@ requests:
                 hfls_tavg-u-hxy-u, hfss_tavg-u-hxy-u]
 
   # Circulation related variables (single level)
-  - experiments: [historical, piControl, scen7-m]
+  - experiments: [historical, piControl, scen7-m, amip]
     frequency: mon
     variables: [ psl_tavg-u-hxy-u, ps_tavg-u-hxy-u, uas_tavg-h10m-hxy-u, vas_tavg-h10m-hxy-u,
                  sfcWind_tavg-h10m-hxy-u, tauu_tavg-u-hxy-u, tauv_tavg-u-hxy-u ]
 
   # Cloud related variables (single level)
-  - experiments: [historical, piControl, scen7-m]
+  - experiments: [historical, piControl, scen7-m, amip, abrupt-4xCO2, 1pctCO2]
     frequency: mon
     variables: [clt_tavg-u-hxy-u, clivi_tavg-u-hxy-u, clwvi_tavg-u-hxy-u]
 
   # Monthly atmospheric fields on pressure levels
-  - experiments: [historical, piControl, scen7-m]
+  - experiments: [historical, piControl, scen7-m, amip]
     frequency: mon
     variables: [ta_tavg-p19-hxy-air, ua_tavg-p19-hxy-air, va_tavg-p19-hxy-air, 
                 zg_tavg-p19-hxy-air, wap_tavg-p19-hxy-air, hur_tavg-p19-hxy-air,

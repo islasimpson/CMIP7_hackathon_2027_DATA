@@ -1,0 +1,36 @@
+# CMIP7 daily wishlist (single-level fields)
+# ------------------------------------------
+# Same format as wishlist.yaml (see the field notes there). Chosen from what hackathon
+# participants asked for (Dec 2026; 44 of 80 want daily data). Downloads run breadth-first,
+# so every model's first member of every field arrives before additional members.
+# Daily fields on 19 pressure levels (ua, va, ta, hus, zg, wap; 6-9 TB each for historical)
+# are not included yet.
+
+defaults:
+  region: glb
+  members:
+    default: all
+    piControl: 1
+  exclude_models:
+    - UKCM2a-0-HH    # high-res: ~3.5 TB for these daily fields; skipped for now
+
+requests:
+  - experiments: [historical, piControl, scen7-m]
+    frequency: day
+    variables:
+      - pr_tavg-u-hxy-u           # precipitation (27 want it daily)
+      - tas_tavg-h2m-hxy-u        # near-surface air temperature (11)
+      - tas_tmax-h2m-hxy-u        # daily maximum (CMIP6 day/tasmax) (9)
+      - tas_tmin-h2m-hxy-u        # daily minimum (CMIP6 day/tasmin)
+      - psl_tavg-u-hxy-u          # sea-level pressure
+      - uas_tavg-h10m-hxy-u       # near-surface winds
+      - vas_tavg-h10m-hxy-u
+      - sfcWind_tavg-h10m-hxy-u
+      - huss_tavg-h2m-hxy-u       # near-surface specific humidity
+      - rsds_tavg-u-hxy-u         # surface downwelling shortwave
+      - clt_tavg-u-hxy-u          # total cloud cover
+      - prsn_tavg-u-hxy-u         # snowfall
+      - zg_tavg-500hPa-hxy-air    # 500 hPa geopotential height
+      - ta_tavg-850hPa-hxy-air    # 850 hPa temperature
+      - siconc_tavg-u-hxy-u       # sea-ice concentration (stored under SIday)
+      - tos_tavg-u-hxy-sea        # SST (stored under Oday)
