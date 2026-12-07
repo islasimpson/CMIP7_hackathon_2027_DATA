@@ -31,6 +31,7 @@ class Settings:
     realm_prefix: dict
     table_names: dict
     experiment_priority: list
+    globus: dict
     catalog_dir: Path
     site_dir: Path
 
@@ -58,6 +59,7 @@ def load_settings(path: Path | None = None) -> Settings:
         realm_prefix=s.get("realm_prefix", {}),
         table_names=s.get("table_names") or {},
         experiment_priority=list(s.get("experiment_priority") or []),
+        globus=dict(s.get("globus") or {}),
         catalog_dir=REPO_ROOT / s.get("catalog_dir", "catalog"),
         site_dir=REPO_ROOT / s.get("site_dir", "docs"),
     )

@@ -100,6 +100,12 @@ are in `config/settings.yaml`.
   soon as every file of that dataset has verified. Each data node has its own queue and
   connection limit (`host_limits`), so a slow node doesn't hold up the others; interrupted
   files resume where they stopped (HTTP Range), in the same run or the next.
+* **Globus:** for data nodes listed under `globus.hosts` in `config/settings.yaml`
+  (currently NCI, for ACCESS-ESM1-6), datasets published with a Globus link are moved with
+  Globus straight into `incoming/` in batches, then verified and installed as above;
+  anything Globus doesn't deliver falls back to HTTPS. Needs a Globus CLI login with
+  consent for NCAR Campaign Storage (commands in `settings.yaml`). If the log says a
+  Globus task "stalled", the login or consent has expired: run them again.
 * **Order:** breadth-first. Every model's first member of everything is fetched before any
   second member, and so on; within a round, experiments follow `experiment_priority` and
   fixed fields come before monthly before daily. So whatever has arrived at any moment

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import datetime as dt
 import hashlib
+import os
 import logging
 import shutil
 import threading
@@ -13,6 +14,7 @@ from pathlib import Path
 
 import requests
 
+from . import globus_xfer
 from .archive import PlanItem, append_info, info_path, read_info
 from .config import Settings
 from .stac import RemoteFile
@@ -169,6 +171,7 @@ def _install(item: PlanItem, settings: Settings, staged: dict[str, tuple[Path, s
         if f.name in staged:
             src, digest = staged[f.name]
             shutil.move(str(src), target)
+            os.chmod(target, 0o644)        # readable by everyone (Globus creates 0640 files)
         else:
             digest = cur.sha256 if cur else sha256_of(target)
         if cur is None or cur.version != ds.version or cur.sha256 != digest:
@@ -252,6 +255,54 @@ def run(items: list[PlanItem], settings: Settings, dry_run: bool = False,
                 results.put((it, f, dest, fetch_file(f, dest, settings, deadline), None))
             except BaseException as e:  # noqa: BLE001
                 results.put((it, f, dest, None, e))
+
+    # Data nodes set up for Globus: one thread sends their files in batches with Globus,
+    # then hands each batch to verification (fetch_file reuses a verified file, and falls
+    # back to HTTPS for anything Globus didn't deliver).
+    gcfg = settings.globus or {}
+    gjobs: list = []
+    for host in list(queues):
+        if host in (gcfg.get("hosts") or []):
+            gjobs += [j for j in queues[host] if j[0].remote.globus]
+            queues[host] = [j for j in queues[host] if not j[0].remote.globus]
+            if not queues[host]:
+                del queues[host]
+
+    def verify_and_report(job) -> None:
+        it, f, dest = job
+        try:
+            results.put((it, f, dest, fetch_file(f, dest, settings, deadline), None))
+        except BaseException as e:  # noqa: BLE001
+            results.put((it, f, dest, None, e))
+
+    def globus_worker(jobs_: list) -> None:
+        from concurrent.futures import ThreadPoolExecutor
+        size = int(gcfg.get("batch_files", 400))
+        with ThreadPoolExecutor(int(gcfg.get("verify_threads", 4))) as vpool:
+            failed_globus = False
+            for i in range(0, len(jobs_), size):
+                batch = jobs_[i:i + size]
+                if not failed_globus and not (deadline and time.time() > deadline):
+                    # skip files already staged at full size (they are checksummed below anyway)
+                    todo_b = [j for j in batch
+                              if not (j[2].exists() and j[1].size is not None and j[2].stat().st_size == j[1].size)]
+                    by_src: dict = defaultdict(list)
+                    for it, f, dest in todo_b:
+                        src = globus_xfer.source_of(it.remote.globus[0])
+                        if src:
+                            dest.parent.mkdir(parents=True, exist_ok=True)
+                            by_src[src[0]].append((src[1] + f.name, dest))
+                    for coll, pairs in by_src.items():
+                        try:
+                            globus_xfer.transfer(gcfg, coll, pairs, f"cmip7arch {len(pairs)} files", deadline)
+                        except Exception as e:  # noqa: BLE001
+                            failed_globus = True
+                            log.error("globus: %s -- falling back to HTTPS for the remaining files", e)
+                list(vpool.map(verify_and_report, batch))
+
+    if gjobs:
+        log.info("globus: %d files will be transferred with Globus", len(gjobs))
+        threading.Thread(target=globus_worker, args=(gjobs,), daemon=True, name="globus").start()
 
     log.info("downloading from %d data nodes: %s", len(queues),
              ", ".join(f"{h} ({len(q)} files)" for h, q in sorted(queues.items(), key=lambda x: -len(x[1]))))

@@ -36,6 +36,21 @@ download_retries: 5
 download_retry_waits: [60, 120, 240, 420]
 download_timeout: 300   # seconds per request (connect/read)
 
+# Globus: for data nodes listed under hosts, datasets that ESGF publishes with a Globus
+# link are transferred with Globus first (server to server, very fast), then verified
+# against the ESGF sha256 as usual; anything Globus doesn't deliver falls back to HTTPS.
+# Needs a Globus CLI login with consent for the destination collection, e.g.
+#   globus login --no-local-server
+#   globus session consent --no-local-server 'urn:globus:auth:scope:transfer.api.globus.org:all[*https://auth.globus.org/scopes/6b5ab960-7bbf-11e8-9450-0a6d4e044368/data_access]'
+# Remove a host (or the whole block) to go back to HTTPS only.
+globus:
+  cli: /glade/u/apps/opt/conda/envs/npl/bin/globus
+  destination_collection: 6b5ab960-7bbf-11e8-9450-0a6d4e044368   # NCAR Campaign Storage
+  hosts:
+    - esgf.nci.org.au      # ACCESS-ESM1-6: ~390 MB/s by Globus vs ~0.5 MB/s over HTTPS (Dec 2026)
+  batch_files: 400         # files per Globus task
+  verify_threads: 4        # parallel sha256 checks of delivered files
+
 # Data nodes whose SSL certificate is broken (e.g. expired) and which we still
 # download from WITHOUT certificate verification. Only applied to files with a
 # published sha256 (from the CEDA index, fetched over verified HTTPS), and every
