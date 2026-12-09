@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08 17:45 UTC",
+ "generated": "2026-12-09 15:53 UTC",
  "archive_root": "/glade/campaign/cgd/cas/CMIP7",
  "stac_url": "https://api.stac.esgf.ceda.ac.uk",
  "wishlist": [
@@ -1457,7 +1457,7 @@
    "table": "Ofx",
    "variable": "areacello_ti-u-hxy-u",
    "source_id": "CanESM5-1",
-   "member": "r6i1p2f1",
+   "member": "r1i1p2f1",
    "grid": "g127",
    "status": "downloaded",
    "esgf_version": "20190429",
@@ -1470,7 +1470,7 @@
    "units": "m2",
    "error": "",
    "globus": "",
-   "path": "/glade/campaign/cgd/cas/CMIP7/historical/Ofx/areacello_ti-u-hxy-u/CanESM5-1/r6i1p2f1/g127"
+   "path": "/glade/campaign/cgd/cas/CMIP7/historical/Ofx/areacello_ti-u-hxy-u/CanESM5-1/r1i1p2f1/g127"
   },
   {
    "experiment": "historical",
@@ -1577,7 +1577,7 @@
    "table": "Ofx",
    "variable": "deptho_ti-u-hxy-sea",
    "source_id": "CanESM5-1",
-   "member": "r6i1p2f1",
+   "member": "r1i1p2f1",
    "grid": "g127",
    "status": "downloaded",
    "esgf_version": "20190429",
@@ -1590,7 +1590,7 @@
    "units": "m",
    "error": "",
    "globus": "",
-   "path": "/glade/campaign/cgd/cas/CMIP7/historical/Ofx/deptho_ti-u-hxy-sea/CanESM5-1/r6i1p2f1/g127"
+   "path": "/glade/campaign/cgd/cas/CMIP7/historical/Ofx/deptho_ti-u-hxy-sea/CanESM5-1/r1i1p2f1/g127"
   },
   {
    "experiment": "historical",
@@ -1677,7 +1677,7 @@
    "table": "Ofx",
    "variable": "sftof_ti-u-hxy-u",
    "source_id": "CanESM5-1",
-   "member": "r6i1p2f1",
+   "member": "r1i1p2f1",
    "grid": "g127",
    "status": "downloaded",
    "esgf_version": "20190429",
@@ -1690,7 +1690,7 @@
    "units": "%",
    "error": "",
    "globus": "",
-   "path": "/glade/campaign/cgd/cas/CMIP7/historical/Ofx/sftof_ti-u-hxy-u/CanESM5-1/r6i1p2f1/g127"
+   "path": "/glade/campaign/cgd/cas/CMIP7/historical/Ofx/sftof_ti-u-hxy-u/CanESM5-1/r1i1p2f1/g127"
   },
   {
    "experiment": "historical",
@@ -1757,7 +1757,7 @@
    "table": "Ofx",
    "variable": "thkcello_ti-ol-hxy-sea",
    "source_id": "CanESM5-1",
-   "member": "r6i1p2f1",
+   "member": "r1i1p2f1",
    "grid": "g127",
    "status": "downloaded",
    "esgf_version": "20190429",
@@ -1770,7 +1770,7 @@
    "units": "m",
    "error": "",
    "globus": "",
-   "path": "/glade/campaign/cgd/cas/CMIP7/historical/Ofx/thkcello_ti-ol-hxy-sea/CanESM5-1/r6i1p2f1/g127"
+   "path": "/glade/campaign/cgd/cas/CMIP7/historical/Ofx/thkcello_ti-ol-hxy-sea/CanESM5-1/r1i1p2f1/g127"
   },
   {
    "experiment": "historical",
@@ -1797,7 +1797,7 @@
    "table": "fx",
    "variable": "areacella_ti-u-hxy-u",
    "source_id": "CanESM5-1",
-   "member": "r6i1p2f1",
+   "member": "r1i1p2f1",
    "grid": "g120",
    "status": "downloaded",
    "esgf_version": "20190429",
@@ -1810,7 +1810,7 @@
    "units": "m2",
    "error": "",
    "globus": "",
-   "path": "/glade/campaign/cgd/cas/CMIP7/historical/fx/areacella_ti-u-hxy-u/CanESM5-1/r6i1p2f1/g120"
+   "path": "/glade/campaign/cgd/cas/CMIP7/historical/fx/areacella_ti-u-hxy-u/CanESM5-1/r1i1p2f1/g120"
   },
   {
    "experiment": "historical",
@@ -1897,7 +1897,7 @@
    "table": "fx",
    "variable": "orog_ti-u-hxy-u",
    "source_id": "CanESM5-1",
-   "member": "r6i1p2f1",
+   "member": "r1i1p2f1",
    "grid": "g120",
    "status": "downloaded",
    "esgf_version": "20190429",
@@ -1910,7 +1910,7 @@
    "units": "m",
    "error": "",
    "globus": "",
-   "path": "/glade/campaign/cgd/cas/CMIP7/historical/fx/orog_ti-u-hxy-u/CanESM5-1/r6i1p2f1/g120"
+   "path": "/glade/campaign/cgd/cas/CMIP7/historical/fx/orog_ti-u-hxy-u/CanESM5-1/r1i1p2f1/g120"
   },
   {
    "experiment": "historical",
@@ -1977,7 +1977,7 @@
    "table": "fx",
    "variable": "sftgif_ti-u-hxy-u",
    "source_id": "CanESM5-1",
-   "member": "r6i1p2f1",
+   "member": "r1i1p2f1",
    "grid": "g120",
    "status": "downloaded",
    "esgf_version": "20190429",
@@ -1990,7 +1990,7 @@
    "units": "%",
    "error": "",
    "globus": "",
-   "path": "/glade/campaign/cgd/cas/CMIP7/historical/fx/sftgif_ti-u-hxy-u/CanESM5-1/r6i1p2f1/g120"
+   "path": "/glade/campaign/cgd/cas/CMIP7/historical/fx/sftgif_ti-u-hxy-u/CanESM5-1/r1i1p2f1/g120"
   },
   {
    "experiment": "historical",
@@ -2037,7 +2037,7 @@
    "table": "fx",
    "variable": "sftlf_ti-u-hxy-u",
    "source_id": "CanESM5-1",
-   "member": "r6i1p2f1",
+   "member": "r1i1p2f1",
    "grid": "g120",
    "status": "downloaded",
    "esgf_version": "20190429",
@@ -2050,7 +2050,7 @@
    "units": "%",
    "error": "",
    "globus": "",
-   "path": "/glade/campaign/cgd/cas/CMIP7/historical/fx/sftlf_ti-u-hxy-u/CanESM5-1/r6i1p2f1/g120"
+   "path": "/glade/campaign/cgd/cas/CMIP7/historical/fx/sftlf_ti-u-hxy-u/CanESM5-1/r1i1p2f1/g120"
   },
   {
    "experiment": "historical",
@@ -2971,6 +2971,166 @@
    "error": "",
    "globus": "",
    "path": "/glade/campaign/cgd/cas/CMIP7/scen7-m/fx/sftlf_ti-u-hxy-u/CanESM6-0-MR/r1i1p1f1/g150"
+  },
+  {
+   "experiment": "historical",
+   "table": "Ofx",
+   "variable": "areacello_ti-u-hxy-u",
+   "source_id": "CanESM5-1",
+   "member": "r6i1p2f1",
+   "grid": "g127",
+   "status": "local-only",
+   "esgf_version": "",
+   "local_version": "20190429",
+   "nfiles": 1,
+   "size_bytes": "",
+   "institution": "",
+   "activity": "",
+   "long_name": "",
+   "units": "",
+   "error": "",
+   "globus": "",
+   "path": "/glade/campaign/cgd/cas/CMIP7/historical/Ofx/areacello_ti-u-hxy-u/CanESM5-1/r6i1p2f1/g127"
+  },
+  {
+   "experiment": "historical",
+   "table": "Ofx",
+   "variable": "deptho_ti-u-hxy-sea",
+   "source_id": "CanESM5-1",
+   "member": "r6i1p2f1",
+   "grid": "g127",
+   "status": "local-only",
+   "esgf_version": "",
+   "local_version": "20190429",
+   "nfiles": 1,
+   "size_bytes": "",
+   "institution": "",
+   "activity": "",
+   "long_name": "",
+   "units": "",
+   "error": "",
+   "globus": "",
+   "path": "/glade/campaign/cgd/cas/CMIP7/historical/Ofx/deptho_ti-u-hxy-sea/CanESM5-1/r6i1p2f1/g127"
+  },
+  {
+   "experiment": "historical",
+   "table": "Ofx",
+   "variable": "sftof_ti-u-hxy-u",
+   "source_id": "CanESM5-1",
+   "member": "r6i1p2f1",
+   "grid": "g127",
+   "status": "local-only",
+   "esgf_version": "",
+   "local_version": "20190429",
+   "nfiles": 1,
+   "size_bytes": "",
+   "institution": "",
+   "activity": "",
+   "long_name": "",
+   "units": "",
+   "error": "",
+   "globus": "",
+   "path": "/glade/campaign/cgd/cas/CMIP7/historical/Ofx/sftof_ti-u-hxy-u/CanESM5-1/r6i1p2f1/g127"
+  },
+  {
+   "experiment": "historical",
+   "table": "Ofx",
+   "variable": "thkcello_ti-ol-hxy-sea",
+   "source_id": "CanESM5-1",
+   "member": "r6i1p2f1",
+   "grid": "g127",
+   "status": "local-only",
+   "esgf_version": "",
+   "local_version": "20190429",
+   "nfiles": 1,
+   "size_bytes": "",
+   "institution": "",
+   "activity": "",
+   "long_name": "",
+   "units": "",
+   "error": "",
+   "globus": "",
+   "path": "/glade/campaign/cgd/cas/CMIP7/historical/Ofx/thkcello_ti-ol-hxy-sea/CanESM5-1/r6i1p2f1/g127"
+  },
+  {
+   "experiment": "historical",
+   "table": "fx",
+   "variable": "areacella_ti-u-hxy-u",
+   "source_id": "CanESM5-1",
+   "member": "r6i1p2f1",
+   "grid": "g120",
+   "status": "local-only",
+   "esgf_version": "",
+   "local_version": "20190429",
+   "nfiles": 1,
+   "size_bytes": "",
+   "institution": "",
+   "activity": "",
+   "long_name": "",
+   "units": "",
+   "error": "",
+   "globus": "",
+   "path": "/glade/campaign/cgd/cas/CMIP7/historical/fx/areacella_ti-u-hxy-u/CanESM5-1/r6i1p2f1/g120"
+  },
+  {
+   "experiment": "historical",
+   "table": "fx",
+   "variable": "orog_ti-u-hxy-u",
+   "source_id": "CanESM5-1",
+   "member": "r6i1p2f1",
+   "grid": "g120",
+   "status": "local-only",
+   "esgf_version": "",
+   "local_version": "20190429",
+   "nfiles": 1,
+   "size_bytes": "",
+   "institution": "",
+   "activity": "",
+   "long_name": "",
+   "units": "",
+   "error": "",
+   "globus": "",
+   "path": "/glade/campaign/cgd/cas/CMIP7/historical/fx/orog_ti-u-hxy-u/CanESM5-1/r6i1p2f1/g120"
+  },
+  {
+   "experiment": "historical",
+   "table": "fx",
+   "variable": "sftgif_ti-u-hxy-u",
+   "source_id": "CanESM5-1",
+   "member": "r6i1p2f1",
+   "grid": "g120",
+   "status": "local-only",
+   "esgf_version": "",
+   "local_version": "20190429",
+   "nfiles": 1,
+   "size_bytes": "",
+   "institution": "",
+   "activity": "",
+   "long_name": "",
+   "units": "",
+   "error": "",
+   "globus": "",
+   "path": "/glade/campaign/cgd/cas/CMIP7/historical/fx/sftgif_ti-u-hxy-u/CanESM5-1/r6i1p2f1/g120"
+  },
+  {
+   "experiment": "historical",
+   "table": "fx",
+   "variable": "sftlf_ti-u-hxy-u",
+   "source_id": "CanESM5-1",
+   "member": "r6i1p2f1",
+   "grid": "g120",
+   "status": "local-only",
+   "esgf_version": "",
+   "local_version": "20190429",
+   "nfiles": 1,
+   "size_bytes": "",
+   "institution": "",
+   "activity": "",
+   "long_name": "",
+   "units": "",
+   "error": "",
+   "globus": "",
+   "path": "/glade/campaign/cgd/cas/CMIP7/historical/fx/sftlf_ti-u-hxy-u/CanESM5-1/r6i1p2f1/g120"
   }
  ],
  "name": "fx"
