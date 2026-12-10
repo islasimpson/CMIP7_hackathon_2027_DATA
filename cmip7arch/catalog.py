@@ -53,8 +53,10 @@ def _atomic_write(path: Path, text: str) -> None:
 
 def _covered(rel: Path, reqs) -> bool:
     """Is this local dataset one that the given wishlist asks for?"""
-    exp, _table, var = rel.parts[:3]
-    return any(exp in r.experiments and r.matches_branded(var) for r in reqs)
+    exp, table, var = rel.parts[:3]
+    base, _, region = table.partition("-")          # e.g. SImon-nh -> SImon, nh
+    return any(exp in r.experiments and r.matches_branded(var) and base.endswith(r.frequency)
+               and (region or "glb") == r.region for r in reqs)
 
 
 def _previous_errors(settings: Settings, name: str = "") -> dict:
