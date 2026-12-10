@@ -64,6 +64,9 @@ insecure_ssl_hosts:
 # everything, then second members, and so on. Within each round, experiments go in this
 # order (unlisted ones last), and within an experiment: fixed fields, monthly, daily, other.
 experiment_priority: [historical, scen7-m, amip, abrupt-4xCO2, 1pctCO2, piControl]
+# Experiments to complete (all members, breadth-first among themselves) before anything
+# from other experiments is fetched. (Dec 2026: finish the historical archive first.)
+complete_first: [historical]
 
 # Table folder names that differ from <prefix><frequency>, to match the CMIP6 archive
 table_names:

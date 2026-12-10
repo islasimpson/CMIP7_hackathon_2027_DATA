@@ -196,7 +196,8 @@ def run(items: list[PlanItem], settings: Settings, dry_run: bool = False,
             if local_row and f.sha256 and local_row.sha256 == f.sha256:
                 continue
             jobs.append((it, f))
-    # Breadth first: every model's first member of every requested variable before anyone's
+    # Experiments in settings.complete_first (e.g. historical) come before all others.
+    # Then breadth first: every model's first member of every requested variable before anyone's
     # second member, and so on. Within a round: experiments by settings.experiment_priority
     # (then wishlist order), and within an experiment fixed fields, monthly, daily, the rest.
     # (Each data node works through its own part of this list in order.)
@@ -206,7 +207,8 @@ def run(items: list[PlanItem], settings: Settings, dry_run: bool = False,
 
     def exp_key(e):
         return (prio.get(e, len(prio)), exp_order.get(e, 99))
-    jobs.sort(key=lambda j: (j[0].rank, exp_key(j[0].remote.experiment),
+    first = set(settings.complete_first)
+    jobs.sort(key=lambda j: (j[0].remote.experiment not in first, j[0].rank, exp_key(j[0].remote.experiment),
                              FREQ_ORDER.get(j[0].remote.frequency, 9), order[j[0].relpath]))
     stats["files"] = len(jobs)
     stats["bytes"] = sum(f.size or 0 for _, f in jobs)

@@ -32,6 +32,7 @@ class Settings:
     table_names: dict
     experiment_priority: list
     globus: dict
+    complete_first: list
     catalog_dir: Path
     site_dir: Path
 
@@ -60,6 +61,7 @@ def load_settings(path: Path | None = None) -> Settings:
         table_names=s.get("table_names") or {},
         experiment_priority=list(s.get("experiment_priority") or []),
         globus=dict(s.get("globus") or {}),
+        complete_first=list(s.get("complete_first") or []),
         catalog_dir=REPO_ROOT / s.get("catalog_dir", "catalog"),
         site_dir=REPO_ROOT / s.get("site_dir", "docs"),
     )
