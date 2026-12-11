@@ -173,6 +173,9 @@ def plan(settings: Settings, requests_: list[Request], remote_all: list[RemoteDa
                 dss = dss[:sel]
             elif isinstance(sel, list):
                 dss = [d for d in dss if d.member in sel]
+            cap = req.model_members.get(key[2])
+            if cap:
+                dss = dss[:cap]
             for i, d in enumerate(dss):
                 rel = dataset_relpath(settings, d)
                 wanted[rel] = d

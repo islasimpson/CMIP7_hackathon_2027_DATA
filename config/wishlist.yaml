@@ -24,6 +24,8 @@
 #                 A per-experiment dict in a request extends the one in defaults.
 #   models      : optional list of source_ids to restrict to (default: all).
 #   exclude_models : optional list of source_ids to skip.
+#   model_members  : optional per-model cap on members, e.g. {CanESM6-0-MR: 10};
+#                 applied on top of members (first N by r, i, p, f).
 #
 # Defaults applied to every request unless overridden in the request itself:
 defaults:

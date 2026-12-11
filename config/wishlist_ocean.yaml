@@ -11,6 +11,9 @@ defaults:
   members:
     default: all
     piControl: 1
+  model_members:      # per-model cap on members (first N by r, i, p, f), for time/space
+    CanESM5-1: 10
+    CanESM6-0-MR: 10
   exclude_models:
     - UKCM2a-0-HH    # high-res: >1 TB for the 2D fields alone, 2-5 TB per 3D field; skipped for now
 

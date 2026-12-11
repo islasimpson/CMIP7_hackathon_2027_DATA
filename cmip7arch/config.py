@@ -76,6 +76,7 @@ class Request:
     members: object = "all"        # "all" | int | list[str] | {experiment: spec, default: spec}
     models: list[str] | None = None
     exclude_models: list[str] = field(default_factory=list)
+    model_members: dict[str, int] = field(default_factory=dict)  # per-model cap on members
 
     def variable_roots(self) -> set[str]:
         """Root variable_ids to query ESGF with (the part before the first '_')."""
@@ -117,6 +118,9 @@ def _validate(n: int, r: dict) -> None:
         if not (spec == "all" or (isinstance(spec, int) and spec > 0)
                 or (isinstance(spec, list) and all(isinstance(x, str) for x in spec))):
             raise ValueError(f"{where}: bad 'members' value {spec!r} (use all, N, or a list)")
+    mm = r.get("model_members") or {}
+    if not isinstance(mm, dict) or not all(isinstance(v, int) and v > 0 for v in mm.values()):
+        raise ValueError(f"{where}: 'model_members' must map source_id -> N, e.g. {{CanESM6-0-MR: 10}}")
 
 
 def all_wishlists() -> list[Path]:
@@ -159,5 +163,6 @@ def load_wishlist(path: Path | None = None) -> list[Request]:
             members=merged.get("members", "all"),
             models=merged.get("models"),
             exclude_models=merged.get("exclude_models") or [],
+            model_members=dict(merged.get("model_members") or {}),
         ))
     return out
