@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09 15:53 UTC",
+ "generated": "2026-12-11 13:58 UTC",
  "archive_root": "/glade/campaign/cgd/cas/CMIP7",
  "stac_url": "https://api.stac.esgf.ceda.ac.uk",
  "wishlist": [
@@ -1148,7 +1148,7 @@
    "activity": "CMIP",
    "long_name": "Grid-Cell Area for Atmospheric Grid Variables",
    "units": "m2",
-   "error": "areacella_ti-u-hxy-u_fx_glb_g120_CanESM5-1_amip_r1i1p2f1.nc: all attempts failed (checksum mismatch)",
+   "error": "",
    "globus": "",
    "path": "/glade/campaign/cgd/cas/CMIP7/amip/fx/areacella_ti-u-hxy-u/CanESM5-1/r1i1p2f1/g120"
   },
@@ -1248,7 +1248,7 @@
    "activity": "CMIP",
    "long_name": "Surface Altitude",
    "units": "m",
-   "error": "orog_ti-u-hxy-u_fx_glb_g120_CanESM5-1_amip_r1i1p2f1.nc: all attempts failed (checksum mismatch)",
+   "error": "",
    "globus": "",
    "path": "/glade/campaign/cgd/cas/CMIP7/amip/fx/orog_ti-u-hxy-u/CanESM5-1/r1i1p2f1/g120"
   },
@@ -1328,7 +1328,7 @@
    "activity": "CMIP",
    "long_name": "Land Ice Area Percentage",
    "units": "%",
-   "error": "sftgif_ti-u-hxy-u_fx_glb_g120_CanESM5-1_amip_r1i1p2f1.nc: all attempts failed (checksum mismatch)",
+   "error": "",
    "globus": "",
    "path": "/glade/campaign/cgd/cas/CMIP7/amip/fx/sftgif_ti-u-hxy-u/CanESM5-1/r1i1p2f1/g120"
   },
@@ -1368,7 +1368,7 @@
    "activity": "CMIP",
    "long_name": "Percentage of the Grid Cell Occupied by Land (Including Lakes)",
    "units": "%",
-   "error": "sftlf_ti-u-hxy-u_fx_glb_g120_CanESM5-1_amip_r1i1p2f1.nc: all attempts failed (checksum mismatch)",
+   "error": "",
    "globus": "",
    "path": "/glade/campaign/cgd/cas/CMIP7/amip/fx/sftlf_ti-u-hxy-u/CanESM5-1/r1i1p2f1/g120"
   },
@@ -2148,7 +2148,7 @@
    "activity": "CMIP",
    "long_name": "Grid-Cell Area for Ocean Variables",
    "units": "m2",
-   "error": "areacello_ti-u-hxy-u_fx_glb_g127_CanESM5-1_piControl_r1i1p2f1.nc: all attempts failed (size mismatch 1520991 != 1528605)",
+   "error": "",
    "globus": "",
    "path": "/glade/campaign/cgd/cas/CMIP7/piControl/Ofx/areacello_ti-u-hxy-u/CanESM5-1/r1i1p2f1/g127"
   },
@@ -2288,7 +2288,7 @@
    "activity": "CMIP",
    "long_name": "Sea Floor Depth Below Geoid",
    "units": "m",
-   "error": "deptho_ti-u-hxy-sea_fx_glb_g127_CanESM5-1_piControl_r1i1p2f1.nc: all attempts failed (size mismatch 1656205 != 1663503)",
+   "error": "",
    "globus": "",
    "path": "/glade/campaign/cgd/cas/CMIP7/piControl/Ofx/deptho_ti-u-hxy-sea/CanESM5-1/r1i1p2f1/g127"
   },
@@ -2388,7 +2388,7 @@
    "activity": "CMIP",
    "long_name": "Sea Area Percentage",
    "units": "%",
-   "error": "sftof_ti-u-hxy-u_fx_glb_g127_CanESM5-1_piControl_r1i1p2f1.nc: all attempts failed (size mismatch 1469003 != 1476301)",
+   "error": "",
    "globus": "",
    "path": "/glade/campaign/cgd/cas/CMIP7/piControl/Ofx/sftof_ti-u-hxy-u/CanESM5-1/r1i1p2f1/g127"
   },
@@ -2468,7 +2468,7 @@
    "activity": "CMIP",
    "long_name": "Ocean Model Cell Thickness",
    "units": "m",
-   "error": "thkcello_ti-ol-hxy-sea_fx_glb_g127_CanESM5-1_piControl_r1i1p2f1.nc: all attempts failed (size mismatch 2545956 != 2552652)",
+   "error": "",
    "globus": "",
    "path": "/glade/campaign/cgd/cas/CMIP7/piControl/Ofx/thkcello_ti-ol-hxy-sea/CanESM5-1/r1i1p2f1/g127"
   },
@@ -2528,7 +2528,7 @@
    "activity": "CMIP",
    "long_name": "Grid-Cell Area for Atmospheric Grid Variables",
    "units": "m2",
-   "error": "areacella_ti-u-hxy-u_fx_glb_g120_CanESM5-1_piControl_r1i1p2f1.nc: all attempts failed (size mismatch 44638 != 52597)",
+   "error": "",
    "globus": "",
    "path": "/glade/campaign/cgd/cas/CMIP7/piControl/fx/areacella_ti-u-hxy-u/CanESM5-1/r1i1p2f1/g120"
   },
@@ -2628,7 +2628,7 @@
    "activity": "CMIP",
    "long_name": "Surface Altitude",
    "units": "m",
-   "error": "orog_ti-u-hxy-u_fx_glb_g120_CanESM5-1_piControl_r1i1p2f1.nc: all attempts failed (size mismatch 72869 != 80520)",
+   "error": "",
    "globus": "",
    "path": "/glade/campaign/cgd/cas/CMIP7/piControl/fx/orog_ti-u-hxy-u/CanESM5-1/r1i1p2f1/g120"
   },
@@ -2708,7 +2708,7 @@
    "activity": "CMIP",
    "long_name": "Land Ice Area Percentage",
    "units": "%",
-   "error": "sftgif_ti-u-hxy-u_fx_glb_g120_CanESM5-1_piControl_r1i1p2f1.nc: all attempts failed (size mismatch 46074 != 53717)",
+   "error": "",
    "globus": "",
    "path": "/glade/campaign/cgd/cas/CMIP7/piControl/fx/sftgif_ti-u-hxy-u/CanESM5-1/r1i1p2f1/g120"
   },
@@ -2768,7 +2768,7 @@
    "activity": "CMIP",
    "long_name": "Percentage of the Grid Cell Occupied by Land (Including Lakes)",
    "units": "%",
-   "error": "sftlf_ti-u-hxy-u_fx_glb_g120_CanESM5-1_piControl_r1i1p2f1.nc: all attempts failed (size mismatch 51996 != 59647)",
+   "error": "",
    "globus": "",
    "path": "/glade/campaign/cgd/cas/CMIP7/piControl/fx/sftlf_ti-u-hxy-u/CanESM5-1/r1i1p2f1/g120"
   },
