@@ -77,6 +77,22 @@ requests:
                 hus_tavg-p19-hxy-u ]
     exclude_models: [UKCM2a-0-HH]   # high-res: ~3 TB of pressure-level data; skipped for now
 
+  # Aerosol optical depth (total, fine-mode, by species = "compositional AOD"),
+  # absorption AOD, sulfate burden and aerosol emissions (all 2-D, CMIP6 AERmon/Emon).
+  # Species listed here that no model has published yet are picked up automatically.
+  - experiments: [historical, piControl, scen7-m, amip]
+    frequency: mon
+    variables: [ od550aer_tavg-u-hxy-u, od550lt1aer_tavg-u-hxy-u, od550csaer_tavg-u-hxy-u,
+                 od443aer_tavg-u-hxy-u, od865aer_tavg-u-hxy-u,
+                 od550so4_tavg-u-hxy-u, od550bc_tavg-u-hxy-u, od550oa_tavg-u-hxy-u,
+                 od550soa_tavg-u-hxy-u, od550bb_tavg-u-hxy-u, od550dust_tavg-u-hxy-u,
+                 od550ss_tavg-u-hxy-u, od550no3_tavg-u-hxy-u, od550aerh2o_tavg-u-hxy-u,
+                 abs550aer_tavg-u-hxy-u, abs550so4_tavg-u-hxy-u, abs550bc_tavg-u-hxy-u,
+                 abs550oa_tavg-u-hxy-u, abs550dust_tavg-u-hxy-u, abs550ss_tavg-u-hxy-u,
+                 abs550no3_tavg-u-hxy-u, loadso4_tavg-u-hxy-u,
+                 emiso2_tavg-u-hxy-u, emibc_tavg-u-hxy-u, emioa_tavg-u-hxy-u,
+                 emidust_tavg-u-hxy-u, emiss_tavg-u-hxy-u, emidms_tavg-u-hxy-u ]
+
   # Examples for later (uncomment / edit):
   # - experiments: [historical]
   #   frequency: day
