@@ -77,21 +77,94 @@ requests:
                 hus_tavg-p19-hxy-u ]
     exclude_models: [UKCM2a-0-HH]   # high-res: ~3 TB of pressure-level data; skipped for now
 
-  # Aerosol optical depth (total, fine-mode, by species = "compositional AOD"),
-  # absorption AOD, sulfate burden and aerosol emissions (all 2-D, CMIP6 AERmon/Emon).
-  # Species listed here that no model has published yet are picked up automatically.
-  - experiments: [historical, piControl, scen7-m, amip]
+  # Aerosols: every single-level (2-D) monthly field in the CMIP7 Data Request
+  # aerosol realm (CMIP6 AERmon + a few Emon): total/fine/speciated ("compositional")
+  # AOD, absorption AOD, emissions, wet/dry deposition, aerosol-free radiative
+  # fluxes, cloud-top microphysics, column ozone. Not-yet-published fields are
+  # picked up automatically when they appear. No piControl.
+  - experiments: [historical, scen7-m, amip]
     frequency: mon
-    variables: [ od550aer_tavg-u-hxy-u, od550lt1aer_tavg-u-hxy-u, od550csaer_tavg-u-hxy-u,
-                 od443aer_tavg-u-hxy-u, od865aer_tavg-u-hxy-u,
-                 od550so4_tavg-u-hxy-u, od550bc_tavg-u-hxy-u, od550oa_tavg-u-hxy-u,
-                 od550soa_tavg-u-hxy-u, od550bb_tavg-u-hxy-u, od550dust_tavg-u-hxy-u,
-                 od550ss_tavg-u-hxy-u, od550no3_tavg-u-hxy-u, od550aerh2o_tavg-u-hxy-u,
-                 abs550aer_tavg-u-hxy-u, abs550so4_tavg-u-hxy-u, abs550bc_tavg-u-hxy-u,
-                 abs550oa_tavg-u-hxy-u, abs550dust_tavg-u-hxy-u, abs550ss_tavg-u-hxy-u,
-                 abs550no3_tavg-u-hxy-u, loadso4_tavg-u-hxy-u,
-                 emiso2_tavg-u-hxy-u, emibc_tavg-u-hxy-u, emioa_tavg-u-hxy-u,
-                 emidust_tavg-u-hxy-u, emiss_tavg-u-hxy-u, emidms_tavg-u-hxy-u ]
+    variables:
+      - abs550aer_tavg-u-hxy-u
+      - abs550bc_tavg-u-hxy-u
+      - abs550dust_tavg-u-hxy-u
+      - abs550no3_tavg-u-hxy-u
+      - abs550oa_tavg-u-hxy-u
+      - abs550so4_tavg-u-hxy-u
+      - abs550ss_tavg-u-hxy-u
+      - ccldncl_tavg-u-hxy-ccl
+      - ccn_tavg-u-hxy-ccl
+      - chepasoa_tavg-u-hxy-u
+      - chepsoa_tavg-u-hxy-u
+      - cod_tavg-u-hxy-u
+      - depdust_tavg-u-hxy-u
+      - drybc_tavg-u-hxy-u
+      - drydust_tavg-u-hxy-u
+      - dryno3_tavg-u-hxy-u
+      - dryo3_tavg-u-hxy-u
+      - dryoa_tavg-u-hxy-u
+      - dryso2_tavg-u-hxy-u
+      - dryso4_tavg-u-hxy-u
+      - dryss_tavg-u-hxy-u
+      - emiaco_tavg-u-hxy-u
+      - emianox_tavg-u-hxy-u
+      - emiaoa_tavg-u-hxy-u
+      - emibbbc_tavg-u-hxy-u
+      - emibbch4_tavg-u-hxy-u
+      - emibbco_tavg-u-hxy-u
+      - emibbdms_tavg-u-hxy-u
+      - emibbnh3_tavg-u-hxy-u
+      - emibbnox_tavg-u-hxy-u
+      - emibboa_tavg-u-hxy-u
+      - emibbso2_tavg-u-hxy-u
+      - emibbvoc_tavg-u-hxy-u
+      - emibc_tavg-u-hxy-u
+      - emibvoc_tavg-u-hxy-u
+      - emico_tavg-u-hxy-u
+      - emidms_tavg-u-hxy-u
+      - emidust_tavg-u-hxy-u
+      - emiisop_tavg-u-hxy-u
+      - emilnox_tavg-u-hxy-u
+      - eminh3_tavg-u-hxy-u
+      - eminox_tavg-u-hxy-u
+      - emioa_tavg-u-hxy-u
+      - emiso2_tavg-u-hxy-u
+      - emiso4_tavg-u-hxy-u
+      - emiss_tavg-u-hxy-u
+      - emivoc_tavg-u-hxy-u
+      - lwp_tavg-u-hxy-u
+      - od443aer_tavg-u-hxy-u
+      - od550aer_tavg-u-hxy-u
+      - od550aerh2o_tavg-u-hxy-u
+      - od550bb_tavg-u-hxy-u
+      - od550bc_tavg-u-hxy-u
+      - od550csaer_tavg-u-hxy-u
+      - od550dust_tavg-u-hxy-u
+      - od550lt1aer_tavg-u-hxy-u
+      - od550no3_tavg-u-hxy-u
+      - od550oa_tavg-u-hxy-u
+      - od550so4_tavg-u-hxy-u
+      - od550soa_tavg-u-hxy-u
+      - od550ss_tavg-u-hxy-u
+      - od865aer_tavg-u-hxy-u
+      - pod0_tsum-u-hxy-u
+      - reffccwctop_tavg-u-hxy-cl
+      - reffclwtop_tavg-u-hxy-cl
+      - rluscsaf_tavg-u-hxy-u
+      - rlutaf_tavg-u-hxy-u
+      - rlutcsaf_tavg-u-hxy-u
+      - rsutaf_tavg-u-hxy-u
+      - rsutcsaf_tavg-u-hxy-u
+      - tatp_tavg-u-hxy-u
+      - toz_tavg-u-hxy-u
+      - tropoz_tavg-u-hxy-u
+      - ttop_tavg-u-hxy-cl
+      - wetbc_tavg-u-hxy-u
+      - wetdust_tavg-u-hxy-u
+      - wetoa_tavg-u-hxy-u
+      - wetso2_tavg-u-hxy-u
+      - wetso4_tavg-u-hxy-u
+      - wetss_tavg-u-hxy-u
 
   # Examples for later (uncomment / edit):
   # - experiments: [historical]
