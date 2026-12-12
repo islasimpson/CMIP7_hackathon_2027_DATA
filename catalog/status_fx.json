@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11 13:58 UTC",
+ "generated": "2026-12-12 12:08 UTC",
  "archive_root": "/glade/campaign/cgd/cas/CMIP7",
  "stac_url": "https://api.stac.esgf.ceda.ac.uk",
  "wishlist": [
@@ -28,7 +28,8 @@
    "region": "glb",
    "members": 1,
    "models": null,
-   "exclude_models": []
+   "exclude_models": [],
+   "model_members": {}
   }
  ],
  "datasets": [
