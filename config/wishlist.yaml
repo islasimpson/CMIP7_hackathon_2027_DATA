@@ -71,6 +71,15 @@ requests:
     frequency: mon
     variables: [clt_tavg-u-hxy-u, clivi_tavg-u-hxy-u, clwvi_tavg-u-hxy-u]
 
+  # ISCCP simulator cloud diagnostics (CMIP6 CFmon): clisccp is the cloud fraction
+  # histogram (7 cloud-top pressure x 7 optical depth bins), plus total cloud cover,
+  # cloud albedo and cloud-top pressure as seen by ISCCP.
+  - experiments: [historical, piControl, amip, abrupt-4xCO2, 1pctCO2]
+    frequency: mon
+    variables: [ clisccp_tavg-p7c-hxy-air, cltisccp_tavg-u-hxy-u,
+                 albisccp_tavg-u-hxy-cl, pctisccp_tavg-u-hxy-cl ]
+    exclude_models: [UKCM2a-0-HH]   # high-res: ~1.8 TB of clisccp; skipped for now
+
   # Monthly atmospheric fields on pressure levels
   - experiments: [historical, piControl, scen7-m, amip]
     frequency: mon
