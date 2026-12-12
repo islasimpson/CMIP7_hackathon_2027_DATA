@@ -101,7 +101,9 @@ def fetch_file(rf: RemoteFile, dest: Path, settings: Settings, deadline: float |
                 if have:
                     headers["Range"] = f"bytes={have}-"
                 with _host_slot(host, settings), \
-                        requests.get(url, stream=True, timeout=settings.download_timeout, verify=verify,
+                        requests.get(url, stream=True, verify=verify,
+                                     timeout=(settings.download_connect_timeout,
+                                              settings.download_timeout),
                                      headers=headers) as r:
                     r.raise_for_status()
                     h = hashlib.sha256()

@@ -27,6 +27,7 @@ class Settings:
     download_retry_waits: list
     download_retries: int
     download_timeout: int
+    download_connect_timeout: int
     insecure_ssl_hosts: set
     realm_prefix: dict
     table_names: dict
@@ -56,6 +57,7 @@ def load_settings(path: Path | None = None) -> Settings:
         download_retry_waits=[int(x) for x in (s.get("download_retry_waits") or [60, 120, 240, 420])],
         download_retries=int(s.get("download_retries", 3)),
         download_timeout=int(s.get("download_timeout", 300)),
+        download_connect_timeout=int(s.get("download_connect_timeout", 30)),
         insecure_ssl_hosts=set(s.get("insecure_ssl_hosts") or []),
         realm_prefix=s.get("realm_prefix", {}),
         table_names=s.get("table_names") or {},

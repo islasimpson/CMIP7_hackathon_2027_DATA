@@ -34,7 +34,9 @@ host_limits:
 # so a node that is briefly throttling us has time to recover.
 download_retries: 5
 download_retry_waits: [60, 120, 240, 420]
-download_timeout: 300   # seconds per request (connect/read)
+download_timeout: 300   # seconds a stalled transfer may go without data (read timeout)
+download_connect_timeout: 30   # seconds to wait for a connection; nodes normally answer in <1 s,
+                               # so a short value retries dropped connections quickly (CCCma, Dec 2026)
 
 # Globus: for data nodes listed under hosts, datasets that ESGF publishes with a Globus
 # link are transferred with Globus first (server to server, very fast), then verified
