@@ -284,6 +284,7 @@ def run(items: list[PlanItem], settings: Settings, dry_run: bool = False,
         size = int(gcfg.get("batch_files", 400))
         with ThreadPoolExecutor(int(gcfg.get("verify_threads", 4))) as vpool:
             failed_globus = False
+            fail_streak = 0               # consecutive batches that failed all their tries
             for i in range(0, len(jobs_), size):
                 batch = jobs_[i:i + size]
                 if not failed_globus and not (deadline and time.time() > deadline):
@@ -297,11 +298,26 @@ def run(items: list[PlanItem], settings: Settings, dry_run: bool = False,
                             dest.parent.mkdir(parents=True, exist_ok=True)
                             by_src[src[0]].append((src[1] + f.name, dest))
                     for coll, pairs in by_src.items():
-                        try:
-                            globus_xfer.transfer(gcfg, coll, pairs, f"cmip7arch {len(pairs)} files", deadline)
-                        except Exception as e:  # noqa: BLE001
+                        # Endpoint errors are often transient (e.g. Campaign Storage briefly
+                        # refusing logins, Dec 2026): retry a batch before giving up on Globus.
+                        tries = int(gcfg.get("batch_tries", 3))
+                        ok = False
+                        for attempt in range(1, tries + 1):
+                            try:
+                                globus_xfer.transfer(gcfg, coll, pairs, f"cmip7arch {len(pairs)} files",
+                                                     deadline)
+                                ok = True
+                                break
+                            except Exception as e:  # noqa: BLE001
+                                log.warning("globus: batch attempt %d/%d failed: %s", attempt, tries, e)
+                                if attempt == tries or (deadline and time.time() > deadline):
+                                    break
+                                time.sleep(int(gcfg.get("retry_wait", 600)))
+                        fail_streak = 0 if ok else fail_streak + 1
+                        if fail_streak >= 3:
                             failed_globus = True
-                            log.error("globus: %s -- falling back to HTTPS for the remaining files", e)
+                            log.error("globus: %d batches in a row failed -- falling back to HTTPS "
+                                      "for the remaining files", fail_streak)
                 list(vpool.map(verify_and_report, batch))
 
     if gjobs:
