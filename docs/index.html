@@ -36,14 +36,14 @@ input[type=search]{width:100%;max-width:360px;padding:7px 10px;border:1px solid 
 <body><main>
 <h1>CMIP7 Data Holdings</h1>
 <p class="muted">What CMIP7 data is on ESGF for our wishlists, and what is already on GLADE at
-<code>/glade/campaign/cgd/cas/CMIP7</code>. Updated 2026-12-12 12:08 UTC.</p>
+<code>/glade/campaign/cgd/cas/CMIP7</code>. Updated 2026-12-13 10:15 UTC.</p>
 
 <div class="cards">
  <div class="card"><b>11</b>models available</div>
- <div class="card"><b>7964</b>datasets downloaded</div>
- <div class="card"><b>2411</b>datasets not yet downloaded</div>
+ <div class="card"><b>8259</b>datasets downloaded</div>
+ <div class="card"><b>2291</b>datasets not yet downloaded</div>
  <div class="card"><b>107</b>retracted</div>
- <div class="card"><b>11.9 TB</b>on disk (wishlist)</div>
+ <div class="card"><b>12.7 TB</b>on disk (wishlist)</div>
 </div>
 
 <p class="legend"><span class="b downloaded">downloaded</span><span class="b available">available</span>
@@ -182,11 +182,20 @@ input[type=search]{width:100%;max-width:360px;padding:7px 10px;border:1px solid 
 <tr><td>AERmon</td><td><a href="#AERmon-wetss_tavg-u-hxy-u"><code>wetss_tavg-u-hxy-u</code></a></td>
 <td class="num">–</td><td class="num">–</td><td class="num">0 / 1</td><td class="num">1 / 1</td><td class="num">–</td><td class="num">0 / 1</td></tr>
 
+<tr><td>Amon</td><td><a href="#Amon-albisccp_tavg-u-hxy-cl"><code>albisccp_tavg-u-hxy-cl</code></a></td>
+<td class="num">2 / 2</td><td class="num">2 / 2</td><td class="num">2 / 3</td><td class="num">2 / 2</td><td class="num">2 / 2</td><td class="num">–</td></tr>
+
+<tr><td>Amon</td><td><a href="#Amon-clisccp_tavg-p7c-hxy-air"><code>clisccp_tavg-p7c-hxy-air</code></a></td>
+<td class="num">2 / 2</td><td class="num">2 / 2</td><td class="num">2 / 3</td><td class="num">3 / 3</td><td class="num">2 / 2</td><td class="num">–</td></tr>
+
 <tr><td>Amon</td><td><a href="#Amon-clivi_tavg-u-hxy-u"><code>clivi_tavg-u-hxy-u</code></a></td>
 <td class="num">6 / 6</td><td class="num">7 / 7</td><td class="num">5 / 5</td><td class="num">9 / 9</td><td class="num">7 / 8</td><td class="num">1 / 1</td></tr>
 
 <tr><td>Amon</td><td><a href="#Amon-clt_tavg-u-hxy-u"><code>clt_tavg-u-hxy-u</code></a></td>
 <td class="num">6 / 6</td><td class="num">7 / 7</td><td class="num">5 / 5</td><td class="num">9 / 9</td><td class="num">7 / 8</td><td class="num">1 / 1</td></tr>
+
+<tr><td>Amon</td><td><a href="#Amon-cltisccp_tavg-u-hxy-u"><code>cltisccp_tavg-u-hxy-u</code></a></td>
+<td class="num">2 / 2</td><td class="num">2 / 2</td><td class="num">2 / 3</td><td class="num">2 / 2</td><td class="num">2 / 2</td><td class="num">–</td></tr>
 
 <tr><td>Amon</td><td><a href="#Amon-clwvi_tavg-u-hxy-u"><code>clwvi_tavg-u-hxy-u</code></a></td>
 <td class="num">5 / 5</td><td class="num">6 / 6</td><td class="num">4 / 4</td><td class="num">8 / 8</td><td class="num">6 / 7</td><td class="num">1 / 1</td></tr>
@@ -211,6 +220,9 @@ input[type=search]{width:100%;max-width:360px;padding:7px 10px;border:1px solid 
 
 <tr><td>Amon</td><td><a href="#Amon-huss_tavg-h2m-hxy-u"><code>huss_tavg-h2m-hxy-u</code></a></td>
 <td class="num">–</td><td class="num">–</td><td class="num">5 / 5</td><td class="num">9 / 9</td><td class="num">7 / 8</td><td class="num">1 / 1</td></tr>
+
+<tr><td>Amon</td><td><a href="#Amon-pctisccp_tavg-u-hxy-cl"><code>pctisccp_tavg-u-hxy-cl</code></a></td>
+<td class="num">2 / 2</td><td class="num">2 / 2</td><td class="num">2 / 3</td><td class="num">2 / 2</td><td class="num">2 / 2</td><td class="num">–</td></tr>
 
 <tr><td>Amon</td><td><a href="#Amon-pr_tavg-u-hxy-u"><code>pr_tavg-u-hxy-u</code></a></td>
 <td class="num">–</td><td class="num">–</td><td class="num">5 / 5</td><td class="num">9 / 9</td><td class="num">8 / 8</td><td class="num">1 / 1</td></tr>
@@ -522,8 +534,8 @@ input[type=search]{width:100%;max-width:360px;padding:7px 10px;border:1px solid 
 <tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">2 / 25</td><td>v20260629</td>
-<td><span class="b available">available</span> <span class="b failing" title="abs550aer_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r1i1p1f1_190101-200012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r1i1p1f1/glb/mon/abs550aer/tavg-u-hxy-u/g150/v20260629/abs550aer_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r1i1p1f1_190101-200012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x152">⚠ download failing</span></td></tr>
+<td class="num">3 / 25</td><td>v20260629</td>
+<td><span class="b available">available</span> <span class="b failing" title="abs550aer_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r1i1p1f1_190101-200012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r1i1p1f1/glb/mon/abs550aer/tavg-u-hxy-u/g150/v20260629/abs550aer_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r1i1p1f1_190101-200012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x149">⚠ download failing</span></td></tr>
 
 <tr data-m="kace-2-0-g"><td>KACE-2-0-G</td><td>NIMS-KMA</td><td>g110</td>
 <td class="num">3 / 3</td><td>v20260901, v20261020</td>
@@ -582,7 +594,7 @@ input[type=search]{width:100%;max-width:360px;padding:7px 10px;border:1px solid 
 <tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">2 / 25</td><td>v20260629</td>
+<td class="num">3 / 25</td><td>v20260629</td>
 <td><span class="b available">available</span> <span class="b failing" title="abs550dust_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r2i1p1f1_200101-202112.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r2i1p1f1/glb/mon/abs550dust/tavg-u-hxy-u/g150/v20260629/abs550dust_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r2i1p1f1_200101-202112.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x">⚠ download failing</span></td></tr>
 
 <tr data-m="ukcm2-0-ll"><td>UKCM2-0-LL</td><td>UKNCSP</td><td>g110</td>
@@ -626,8 +638,8 @@ input[type=search]{width:100%;max-width:360px;padding:7px 10px;border:1px solid 
 <tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">2 / 25</td><td>v20260629</td>
-<td><span class="b available">available</span> <span class="b failing" title="abs550ss_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r2i1p1f1_190101-200012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r2i1p1f1/glb/mon/abs550ss/tavg-u-hxy-u/g150/v20260629/abs550ss_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r2i1p1f1_190101-200012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x152f11">⚠ download failing</span></td></tr>
+<td class="num">3 / 25</td><td>v20260629</td>
+<td><span class="b available">available</span> <span class="b failing" title="abs550ss_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r2i1p1f1_190101-200012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r2i1p1f1/glb/mon/abs550ss/tavg-u-hxy-u/g150/v20260629/abs550ss_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r2i1p1f1_190101-200012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x14909c">⚠ download failing</span></td></tr>
 
 </table></div>
 <p class="muted">Path: <code>/glade/campaign/cgd/cas/CMIP7/historical/AERmon/abs550ss_tavg-u-hxy-u/&lt;model&gt;/&lt;member&gt;/&lt;grid&gt;/</code></p>
@@ -682,8 +694,8 @@ input[type=search]{width:100%;max-width:360px;padding:7px 10px;border:1px solid 
 <tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">2 / 25</td><td>v20260629</td>
-<td><span class="b available">available</span> <span class="b failing" title="depdust_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r2i1p1f1_185001-190012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r2i1p1f1/glb/mon/depdust/tavg-u-hxy-u/g150/v20260629/depdust_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r2i1p1f1_185001-190012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x152f122ad">⚠ download failing</span></td></tr>
+<td class="num">3 / 25</td><td>v20260629</td>
+<td><span class="b available">available</span> <span class="b failing" title="depdust_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r2i1p1f1_185001-190012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r2i1p1f1/glb/mon/depdust/tavg-u-hxy-u/g150/v20260629/depdust_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r2i1p1f1_185001-190012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x14909c468">⚠ download failing</span></td></tr>
 
 <tr data-m="ukcm2-0-ll"><td>UKCM2-0-LL</td><td>UKNCSP</td><td>g110</td>
 <td class="num">21 / 21</td><td>v20260909, v20260918, v20260921, v20260922, v20261106, v20261116, v20261123, v20261124, v20261127</td>
@@ -734,9 +746,8 @@ input[type=search]{width:100%;max-width:360px;padding:7px 10px;border:1px solid 
 <tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">1 / 25</td><td>v20260629</td>
-<td><span class="b available">available</span> <span class="b failing" title="drybc_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r2i1p1f1_185001-190012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r2i1p1f1/glb/mon/drybc/tavg-u-hxy-u/g150/v20260629/drybc_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r2i1p1f1_185001-190012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x152f1ae85ca0&gt;, 
-drybc_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_190101-200012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r3i1p1f1/glb/mon/drybc/tavg-u-hxy-u/g150/v20260629/drybc_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_190101-200012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x152f11564650&gt;, ">⚠ download failing</span></td></tr>
+<td class="num">4 / 25</td><td>v20260629</td>
+<td><span class="b available">available</span></td></tr>
 
 <tr data-m="ukesm1-3-ll"><td>UKESM1-3-LL</td><td>UKNCSP</td><td>g110</td>
 <td class="num">4 / 4</td><td>v20261004, v20261020, v20261023, v20261030</td>
@@ -791,9 +802,8 @@ drybc_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_190101-200012.n
 <tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">1 / 25</td><td>v20260629</td>
-<td><span class="b available">available</span> <span class="b failing" title="drydust_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r2i1p1f1_185001-190012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r2i1p1f1/glb/mon/drydust/tavg-u-hxy-u/g150/v20260629/drydust_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r2i1p1f1_185001-190012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x152f11ebb
-drydust_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_190101-200012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r3i1p1f1/glb/mon/drydust/tavg-u-hxy-u/g150/v20260629/drydust_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_190101-200012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x152f11566">⚠ download failing</span></td></tr>
+<td class="num">4 / 25</td><td>v20260629</td>
+<td><span class="b available">available</span></td></tr>
 
 <tr data-m="ukcm2-0-ll"><td>UKCM2-0-LL</td><td>UKNCSP</td><td>g110</td>
 <td class="num">21 / 21</td><td>v20260909, v20260918, v20260921, v20260922, v20261106, v20261116, v20261123, v20261124, v20261127</td>
@@ -876,9 +886,8 @@ drydust_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_190101-200012
 <tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">1 / 25</td><td>v20260629</td>
-<td><span class="b available">available</span> <span class="b failing" title="dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r2i1p1f1_185001-190012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r2i1p1f1/glb/mon/dryoa/tavg-u-hxy-u/g150/v20260629/dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r2i1p1f1_185001-190012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x152f11e4bfb0&gt;, 
-dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r3i1p1f1/glb/mon/dryoa/tavg-u-hxy-u/g150/v20260629/dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x152f11ba4ce0&gt;, ">⚠ download failing</span></td></tr>
+<td class="num">4 / 25</td><td>v20260629</td>
+<td><span class="b available">available</span></td></tr>
 
 <tr data-m="ukesm1-3-ll"><td>UKESM1-3-LL</td><td>UKNCSP</td><td>g110</td>
 <td class="num">4 / 4</td><td>v20261004, v20261020, v20261023, v20261030</td>
@@ -925,8 +934,8 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">2 / 25</td><td>v20260629</td>
-<td><span class="b available">available</span> <span class="b failing" title="dryso2_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r3i1p1f1/glb/mon/dryso2/tavg-u-hxy-u/g150/v20260629/dryso2_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x152f11b79250">⚠ download failing</span></td></tr>
+<td class="num">4 / 25</td><td>v20260629</td>
+<td><span class="b available">available</span></td></tr>
 
 </table></div>
 <p class="muted">Path: <code>/glade/campaign/cgd/cas/CMIP7/historical/AERmon/dryso2_tavg-u-hxy-u/&lt;model&gt;/&lt;member&gt;/&lt;grid&gt;/</code></p>
@@ -969,8 +978,8 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">2 / 25</td><td>v20260629</td>
-<td><span class="b available">available</span> <span class="b failing" title="dryso4_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r3i1p1f1/glb/mon/dryso4/tavg-u-hxy-u/g150/v20260629/dryso4_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x152f11e82de0">⚠ download failing</span></td></tr>
+<td class="num">4 / 25</td><td>v20260629</td>
+<td><span class="b available">available</span></td></tr>
 
 <tr data-m="ukesm1-3-ll"><td>UKESM1-3-LL</td><td>UKNCSP</td><td>g110</td>
 <td class="num">4 / 4</td><td>v20261004, v20261020, v20261023, v20261030</td>
@@ -1017,8 +1026,8 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">2 / 25</td><td>v20260629</td>
-<td><span class="b available">available</span> <span class="b failing" title="dryss_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r3i1p1f1/glb/mon/dryss/tavg-u-hxy-u/g150/v20260629/dryss_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x152f11e83470&gt;, ">⚠ download failing</span></td></tr>
+<td class="num">4 / 25</td><td>v20260629</td>
+<td><span class="b available">available</span></td></tr>
 
 <tr data-m="ukesm1-3-ll"><td>UKESM1-3-LL</td><td>UKNCSP</td><td>g110</td>
 <td class="num">4 / 4</td><td>v20261004, v20261020, v20261023, v20261030</td>
@@ -1065,8 +1074,8 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">2 / 25</td><td>v20260629</td>
-<td><span class="b available">available</span> <span class="b failing" title="emibc_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_190101-200012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r3i1p1f1/glb/mon/emibc/tavg-u-hxy-u/g150/v20260629/emibc_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_190101-200012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x152f1153d910&gt;, ">⚠ download failing</span></td></tr>
+<td class="num">4 / 25</td><td>v20260629</td>
+<td><span class="b available">available</span></td></tr>
 
 <tr data-m="ukcm2-0-ll"><td>UKCM2-0-LL</td><td>UKNCSP</td><td>g110</td>
 <td class="num">5 / 5</td><td>v20261123, v20261124, v20261127</td>
@@ -1197,8 +1206,8 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">2 / 25</td><td>v20260629</td>
-<td><span class="b available">available</span> <span class="b failing" title="emidust_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r3i1p1f1/glb/mon/emidust/tavg-u-hxy-u/g150/v20260629/emidust_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x152f11ba5">⚠ download failing</span></td></tr>
+<td class="num">4 / 25</td><td>v20260629</td>
+<td><span class="b available">available</span></td></tr>
 
 <tr data-m="ukcm2-0-ll"><td>UKCM2-0-LL</td><td>UKNCSP</td><td>g110</td>
 <td class="num">21 / 21</td><td>v20260909, v20260918, v20260921, v20260922, v20261106, v20261116, v20261123, v20261124, v20261127</td>
@@ -1297,7 +1306,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">3 / 25</td><td>v20260629</td>
+<td class="num">4 / 25</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="ukesm1-3-ll"><td>UKESM1-3-LL</td><td>UKNCSP</td><td>g110</td>
@@ -1341,7 +1350,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">3 / 25</td><td>v20260629</td>
+<td class="num">4 / 25</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 </table></div>
@@ -1449,7 +1458,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">3 / 25</td><td>v20260629</td>
+<td class="num">4 / 25</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="ukcm2-0-ll"><td>UKCM2-0-LL</td><td>UKNCSP</td><td>g110</td>
@@ -1521,7 +1530,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">3 / 25</td><td>v20260629</td>
+<td class="num">4 / 25</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="cas-esm2-1-csm"><td>CAS-ESM2-1-CSM</td><td>CAS</td><td>g134</td>
@@ -1601,7 +1610,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">3 / 25</td><td>v20260629</td>
+<td class="num">4 / 25</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="kace-2-0-g"><td>KACE-2-0-G</td><td>NIMS-KMA</td><td>g110</td>
@@ -1701,7 +1710,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">3 / 25</td><td>v20260629</td>
+<td class="num">4 / 25</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 </table></div>
@@ -1741,7 +1750,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">3 / 5</td><td>v20260629</td>
+<td class="num">4 / 5</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 </table></div>
@@ -1917,8 +1926,8 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">2 / 25</td><td>v20260629</td>
-<td><span class="b available">available</span> <span class="b failing" title="wetbc_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r1i1p1f1_190101-200012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r1i1p1f1/glb/mon/wetbc/tavg-u-hxy-u/g150/v20260629/wetbc_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r1i1p1f1_190101-200012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x152f11a35d60&gt;, ">⚠ download failing</span></td></tr>
+<td class="num">3 / 25</td><td>v20260629</td>
+<td><span class="b available">available</span> <span class="b failing" title="wetbc_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r1i1p1f1_190101-200012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r1i1p1f1/glb/mon/wetbc/tavg-u-hxy-u/g150/v20260629/wetbc_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r1i1p1f1_190101-200012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x14909c7c9550&gt;, ">⚠ download failing</span></td></tr>
 
 </table></div>
 <p class="muted">Path: <code>/glade/campaign/cgd/cas/CMIP7/historical/AERmon/wetbc_tavg-u-hxy-u/&lt;model&gt;/&lt;member&gt;/&lt;grid&gt;/</code></p>
@@ -1965,8 +1974,8 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">2 / 25</td><td>v20260629</td>
-<td><span class="b available">available</span> <span class="b failing" title="wetdust_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r1i1p1f1_190101-200012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r1i1p1f1/glb/mon/wetdust/tavg-u-hxy-u/g150/v20260629/wetdust_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r1i1p1f1_190101-200012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x152f11a35">⚠ download failing</span></td></tr>
+<td class="num">3 / 25</td><td>v20260629</td>
+<td><span class="b available">available</span> <span class="b failing" title="wetdust_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r1i1p1f1_185001-190012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r1i1p1f1/glb/mon/wetdust/tavg-u-hxy-u/g150/v20260629/wetdust_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r1i1p1f1_185001-190012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x14909c7ca">⚠ download failing</span></td></tr>
 
 <tr data-m="ukcm2-0-ll"><td>UKCM2-0-LL</td><td>UKNCSP</td><td>g110</td>
 <td class="num">21 / 21</td><td>v20260909, v20260918, v20260921, v20260922, v20261106, v20261116, v20261123, v20261124, v20261127</td>
@@ -2013,8 +2022,8 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">2 / 25</td><td>v20260629</td>
-<td><span class="b available">available</span> <span class="b failing" title="wetoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r1i1p1f1_190101-200012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r1i1p1f1/glb/mon/wetoa/tavg-u-hxy-u/g150/v20260629/wetoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r1i1p1f1_190101-200012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x152f11e80920&gt;, ">⚠ download failing</span></td></tr>
+<td class="num">3 / 25</td><td>v20260629</td>
+<td><span class="b available">available</span> <span class="b failing" title="wetoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r1i1p1f1_185001-190012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r1i1p1f1/glb/mon/wetoa/tavg-u-hxy-u/g150/v20260629/wetoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r1i1p1f1_185001-190012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x14909c7caf60&gt;, ">⚠ download failing</span></td></tr>
 
 </table></div>
 <p class="muted">Path: <code>/glade/campaign/cgd/cas/CMIP7/historical/AERmon/wetoa_tavg-u-hxy-u/&lt;model&gt;/&lt;member&gt;/&lt;grid&gt;/</code></p>
@@ -2057,7 +2066,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">3 / 25</td><td>v20260629</td>
+<td class="num">4 / 25</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="ukesm1-3-ll"><td>UKESM1-3-LL</td><td>UKNCSP</td><td>g110</td>
@@ -2105,7 +2114,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">3 / 25</td><td>v20260629</td>
+<td class="num">4 / 25</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="ukesm1-3-ll"><td>UKESM1-3-LL</td><td>UKNCSP</td><td>g110</td>
@@ -2149,7 +2158,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">3 / 25</td><td>v20260629</td>
+<td class="num">4 / 25</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 </table></div>
@@ -2166,6 +2175,186 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 
 </table></div>
 <p class="muted">Path: <code>/glade/campaign/cgd/cas/CMIP7/scen7-m/AERmon/wetss_tavg-u-hxy-u/&lt;model&gt;/&lt;member&gt;/&lt;grid&gt;/</code></p>
+</details>
+
+
+<h3 id="Amon-albisccp_tavg-u-hxy-cl">Amon · <code>albisccp_tavg-u-hxy-cl</code></h3>
+<p class="muted">ISCCP Mean Cloud Albedo [1]</p>
+
+<details open><summary>1pctCO2 — 2 models</summary>
+<div class="scroll"><table class="f">
+<tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
+
+<tr data-m="ukcm2-0-ll"><td>UKCM2-0-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">1 / 1</td><td>v20260827</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+<tr data-m="ukesm1-3-ll"><td>UKESM1-3-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">1 / 1</td><td>v20260828</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+</table></div>
+<p class="muted">Path: <code>/glade/campaign/cgd/cas/CMIP7/1pctCO2/Amon/albisccp_tavg-u-hxy-cl/&lt;model&gt;/&lt;member&gt;/&lt;grid&gt;/</code></p>
+</details>
+
+<details open><summary>abrupt-4xCO2 — 2 models</summary>
+<div class="scroll"><table class="f">
+<tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
+
+<tr data-m="ukcm2-0-ll"><td>UKCM2-0-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">1 / 1</td><td>v20260913</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+<tr data-m="ukesm1-3-ll"><td>UKESM1-3-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">1 / 1</td><td>v20260901</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+</table></div>
+<p class="muted">Path: <code>/glade/campaign/cgd/cas/CMIP7/abrupt-4xCO2/Amon/albisccp_tavg-u-hxy-cl/&lt;model&gt;/&lt;member&gt;/&lt;grid&gt;/</code></p>
+</details>
+
+<details open><summary>amip — 3 models</summary>
+<div class="scroll"><table class="f">
+<tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
+
+<tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
+<td class="num">0 / 3</td><td>v20190429</td>
+<td><span class="b available">available</span></td></tr>
+
+<tr data-m="ukcm2-0-ll"><td>UKCM2-0-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">5 / 5</td><td>v20260929, v20261004, v20261006, v20261010, v20261013</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+<tr data-m="ukesm1-3-ll"><td>UKESM1-3-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">2 / 2</td><td>v20261112, v20261125</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+</table></div>
+<p class="muted">Path: <code>/glade/campaign/cgd/cas/CMIP7/amip/Amon/albisccp_tavg-u-hxy-cl/&lt;model&gt;/&lt;member&gt;/&lt;grid&gt;/</code></p>
+</details>
+
+<details open><summary>historical — 2 models</summary>
+<div class="scroll"><table class="f">
+<tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
+
+<tr data-m="ukcm2-0-ll"><td>UKCM2-0-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">21 / 21</td><td>v20260909, v20260918, v20260921, v20260922, v20261106, v20261116, v20261123, v20261124, v20261127</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+<tr data-m="ukesm1-3-ll"><td>UKESM1-3-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">6 / 6</td><td>v20261004, v20261019, v20261020, v20261022, v20261023, v20261030</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+</table></div>
+<p class="muted">Path: <code>/glade/campaign/cgd/cas/CMIP7/historical/Amon/albisccp_tavg-u-hxy-cl/&lt;model&gt;/&lt;member&gt;/&lt;grid&gt;/</code></p>
+</details>
+
+<details open><summary>piControl — 2 models</summary>
+<div class="scroll"><table class="f">
+<tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
+
+<tr data-m="ukcm2-0-ll"><td>UKCM2-0-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">1 / 1</td><td>v20260917</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+<tr data-m="ukesm1-3-ll"><td>UKESM1-3-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">1 / 1</td><td>v20261002</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+</table></div>
+<p class="muted">Path: <code>/glade/campaign/cgd/cas/CMIP7/piControl/Amon/albisccp_tavg-u-hxy-cl/&lt;model&gt;/&lt;member&gt;/&lt;grid&gt;/</code></p>
+</details>
+
+
+<h3 id="Amon-clisccp_tavg-p7c-hxy-air">Amon · <code>clisccp_tavg-p7c-hxy-air</code></h3>
+<p class="muted">ISCCP Cloud Area Percentage [%]</p>
+
+<details open><summary>1pctCO2 — 2 models</summary>
+<div class="scroll"><table class="f">
+<tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
+
+<tr data-m="ukcm2-0-ll"><td>UKCM2-0-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">1 / 1</td><td>v20260827</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+<tr data-m="ukesm1-3-ll"><td>UKESM1-3-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">1 / 1</td><td>v20260828</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+</table></div>
+<p class="muted">Path: <code>/glade/campaign/cgd/cas/CMIP7/1pctCO2/Amon/clisccp_tavg-p7c-hxy-air/&lt;model&gt;/&lt;member&gt;/&lt;grid&gt;/</code></p>
+</details>
+
+<details open><summary>abrupt-4xCO2 — 2 models</summary>
+<div class="scroll"><table class="f">
+<tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
+
+<tr data-m="ukcm2-0-ll"><td>UKCM2-0-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">1 / 1</td><td>v20260913</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+<tr data-m="ukesm1-3-ll"><td>UKESM1-3-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">1 / 1</td><td>v20260901</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+</table></div>
+<p class="muted">Path: <code>/glade/campaign/cgd/cas/CMIP7/abrupt-4xCO2/Amon/clisccp_tavg-p7c-hxy-air/&lt;model&gt;/&lt;member&gt;/&lt;grid&gt;/</code></p>
+</details>
+
+<details open><summary>amip — 3 models</summary>
+<div class="scroll"><table class="f">
+<tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
+
+<tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
+<td class="num">0 / 3</td><td>v20190429</td>
+<td><span class="b available">available</span></td></tr>
+
+<tr data-m="ukcm2-0-ll"><td>UKCM2-0-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">5 / 5</td><td>v20260929, v20261004, v20261006, v20261010, v20261013</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+<tr data-m="ukesm1-3-ll"><td>UKESM1-3-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">2 / 2</td><td>v20261112, v20261125</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+</table></div>
+<p class="muted">Path: <code>/glade/campaign/cgd/cas/CMIP7/amip/Amon/clisccp_tavg-p7c-hxy-air/&lt;model&gt;/&lt;member&gt;/&lt;grid&gt;/</code></p>
+</details>
+
+<details open><summary>historical — 3 models</summary>
+<div class="scroll"><table class="f">
+<tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
+
+<tr data-m="kace-2-0-g"><td>KACE-2-0-G</td><td>NIMS-KMA</td><td>g110</td>
+<td class="num">3 / 3</td><td>v20260826, v20261020</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+<tr data-m="ukcm2-0-ll"><td>UKCM2-0-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">21 / 21</td><td>v20260909, v20260918, v20260921, v20260922, v20261106, v20261116, v20261123, v20261124, v20261127</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+<tr data-m="ukesm1-3-ll"><td>UKESM1-3-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">6 / 6</td><td>v20261004, v20261019, v20261020, v20261022, v20261023, v20261030</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+</table></div>
+<p class="muted">Path: <code>/glade/campaign/cgd/cas/CMIP7/historical/Amon/clisccp_tavg-p7c-hxy-air/&lt;model&gt;/&lt;member&gt;/&lt;grid&gt;/</code></p>
+</details>
+
+<details open><summary>piControl — 2 models</summary>
+<div class="scroll"><table class="f">
+<tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
+
+<tr data-m="ukcm2-0-ll"><td>UKCM2-0-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">1 / 1</td><td>v20260917</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+<tr data-m="ukesm1-3-ll"><td>UKESM1-3-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">1 / 1</td><td>v20261002</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+</table></div>
+<p class="muted">Path: <code>/glade/campaign/cgd/cas/CMIP7/piControl/Amon/clisccp_tavg-p7c-hxy-air/&lt;model&gt;/&lt;member&gt;/&lt;grid&gt;/</code></p>
 </details>
 
 
@@ -2277,7 +2466,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">20 / 25</td><td>v20190429</td>
+<td class="num">21 / 25</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
@@ -2473,7 +2662,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">20 / 25</td><td>v20190429</td>
+<td class="num">21 / 25</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
@@ -2558,6 +2747,94 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 
 </table></div>
 <p class="muted">Path: <code>/glade/campaign/cgd/cas/CMIP7/scen7-m/Amon/clt_tavg-u-hxy-u/&lt;model&gt;/&lt;member&gt;/&lt;grid&gt;/</code></p>
+</details>
+
+
+<h3 id="Amon-cltisccp_tavg-u-hxy-u">Amon · <code>cltisccp_tavg-u-hxy-u</code></h3>
+<p class="muted">ISCCP Total Cloud Cover Percentage [%]</p>
+
+<details open><summary>1pctCO2 — 2 models</summary>
+<div class="scroll"><table class="f">
+<tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
+
+<tr data-m="ukcm2-0-ll"><td>UKCM2-0-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">1 / 1</td><td>v20260827</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+<tr data-m="ukesm1-3-ll"><td>UKESM1-3-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">1 / 1</td><td>v20260828</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+</table></div>
+<p class="muted">Path: <code>/glade/campaign/cgd/cas/CMIP7/1pctCO2/Amon/cltisccp_tavg-u-hxy-u/&lt;model&gt;/&lt;member&gt;/&lt;grid&gt;/</code></p>
+</details>
+
+<details open><summary>abrupt-4xCO2 — 2 models</summary>
+<div class="scroll"><table class="f">
+<tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
+
+<tr data-m="ukcm2-0-ll"><td>UKCM2-0-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">1 / 1</td><td>v20260913</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+<tr data-m="ukesm1-3-ll"><td>UKESM1-3-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">1 / 1</td><td>v20260901</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+</table></div>
+<p class="muted">Path: <code>/glade/campaign/cgd/cas/CMIP7/abrupt-4xCO2/Amon/cltisccp_tavg-u-hxy-u/&lt;model&gt;/&lt;member&gt;/&lt;grid&gt;/</code></p>
+</details>
+
+<details open><summary>amip — 3 models</summary>
+<div class="scroll"><table class="f">
+<tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
+
+<tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
+<td class="num">0 / 3</td><td>v20190429</td>
+<td><span class="b available">available</span></td></tr>
+
+<tr data-m="ukcm2-0-ll"><td>UKCM2-0-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">5 / 5</td><td>v20260929, v20261004, v20261006, v20261010, v20261013</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+<tr data-m="ukesm1-3-ll"><td>UKESM1-3-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">2 / 2</td><td>v20261112, v20261125</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+</table></div>
+<p class="muted">Path: <code>/glade/campaign/cgd/cas/CMIP7/amip/Amon/cltisccp_tavg-u-hxy-u/&lt;model&gt;/&lt;member&gt;/&lt;grid&gt;/</code></p>
+</details>
+
+<details open><summary>historical — 2 models</summary>
+<div class="scroll"><table class="f">
+<tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
+
+<tr data-m="ukcm2-0-ll"><td>UKCM2-0-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">21 / 21</td><td>v20260909, v20260918, v20260921, v20260922, v20261106, v20261116, v20261123, v20261124, v20261127</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+<tr data-m="ukesm1-3-ll"><td>UKESM1-3-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">6 / 6</td><td>v20261004, v20261019, v20261020, v20261022, v20261023, v20261030</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+</table></div>
+<p class="muted">Path: <code>/glade/campaign/cgd/cas/CMIP7/historical/Amon/cltisccp_tavg-u-hxy-u/&lt;model&gt;/&lt;member&gt;/&lt;grid&gt;/</code></p>
+</details>
+
+<details open><summary>piControl — 2 models</summary>
+<div class="scroll"><table class="f">
+<tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
+
+<tr data-m="ukcm2-0-ll"><td>UKCM2-0-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">1 / 1</td><td>v20260917</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+<tr data-m="ukesm1-3-ll"><td>UKESM1-3-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">1 / 1</td><td>v20261002</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+</table></div>
+<p class="muted">Path: <code>/glade/campaign/cgd/cas/CMIP7/piControl/Amon/cltisccp_tavg-u-hxy-u/&lt;model&gt;/&lt;member&gt;/&lt;grid&gt;/</code></p>
 </details>
 
 
@@ -2657,7 +2934,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">20 / 25</td><td>v20190429</td>
+<td class="num">21 / 25</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
@@ -2777,7 +3054,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">20 / 25</td><td>v20190429</td>
+<td class="num">21 / 25</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
@@ -2973,7 +3250,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">20 / 25</td><td>v20190429</td>
+<td class="num">21 / 25</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
@@ -3169,7 +3446,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">20 / 25</td><td>v20190429</td>
+<td class="num">21 / 25</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
@@ -3293,7 +3570,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">20 / 25</td><td>v20190429</td>
+<td class="num">21 / 25</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
@@ -3413,7 +3690,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">20 / 25</td><td>v20190429</td>
+<td class="num">21 / 25</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
@@ -3533,7 +3810,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">20 / 25</td><td>v20190429</td>
+<td class="num">21 / 25</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
@@ -3653,7 +3930,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">20 / 25</td><td>v20190429</td>
+<td class="num">21 / 25</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
@@ -3741,6 +4018,94 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 </details>
 
 
+<h3 id="Amon-pctisccp_tavg-u-hxy-cl">Amon · <code>pctisccp_tavg-u-hxy-cl</code></h3>
+<p class="muted">ISCCP Mean Cloud Top Pressure [Pa]</p>
+
+<details open><summary>1pctCO2 — 2 models</summary>
+<div class="scroll"><table class="f">
+<tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
+
+<tr data-m="ukcm2-0-ll"><td>UKCM2-0-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">1 / 1</td><td>v20260827</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+<tr data-m="ukesm1-3-ll"><td>UKESM1-3-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">1 / 1</td><td>v20260828</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+</table></div>
+<p class="muted">Path: <code>/glade/campaign/cgd/cas/CMIP7/1pctCO2/Amon/pctisccp_tavg-u-hxy-cl/&lt;model&gt;/&lt;member&gt;/&lt;grid&gt;/</code></p>
+</details>
+
+<details open><summary>abrupt-4xCO2 — 2 models</summary>
+<div class="scroll"><table class="f">
+<tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
+
+<tr data-m="ukcm2-0-ll"><td>UKCM2-0-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">1 / 1</td><td>v20260913</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+<tr data-m="ukesm1-3-ll"><td>UKESM1-3-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">1 / 1</td><td>v20260901</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+</table></div>
+<p class="muted">Path: <code>/glade/campaign/cgd/cas/CMIP7/abrupt-4xCO2/Amon/pctisccp_tavg-u-hxy-cl/&lt;model&gt;/&lt;member&gt;/&lt;grid&gt;/</code></p>
+</details>
+
+<details open><summary>amip — 3 models</summary>
+<div class="scroll"><table class="f">
+<tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
+
+<tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
+<td class="num">0 / 3</td><td>v20190429</td>
+<td><span class="b available">available</span></td></tr>
+
+<tr data-m="ukcm2-0-ll"><td>UKCM2-0-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">5 / 5</td><td>v20260929, v20261004, v20261006, v20261010, v20261013</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+<tr data-m="ukesm1-3-ll"><td>UKESM1-3-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">2 / 2</td><td>v20261112, v20261125</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+</table></div>
+<p class="muted">Path: <code>/glade/campaign/cgd/cas/CMIP7/amip/Amon/pctisccp_tavg-u-hxy-cl/&lt;model&gt;/&lt;member&gt;/&lt;grid&gt;/</code></p>
+</details>
+
+<details open><summary>historical — 2 models</summary>
+<div class="scroll"><table class="f">
+<tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
+
+<tr data-m="ukcm2-0-ll"><td>UKCM2-0-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">21 / 21</td><td>v20260909, v20260918, v20260921, v20260922, v20261106, v20261116, v20261123, v20261124, v20261127</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+<tr data-m="ukesm1-3-ll"><td>UKESM1-3-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">6 / 6</td><td>v20261004, v20261019, v20261020, v20261022, v20261023, v20261030</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+</table></div>
+<p class="muted">Path: <code>/glade/campaign/cgd/cas/CMIP7/historical/Amon/pctisccp_tavg-u-hxy-cl/&lt;model&gt;/&lt;member&gt;/&lt;grid&gt;/</code></p>
+</details>
+
+<details open><summary>piControl — 2 models</summary>
+<div class="scroll"><table class="f">
+<tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
+
+<tr data-m="ukcm2-0-ll"><td>UKCM2-0-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">1 / 1</td><td>v20260917</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+<tr data-m="ukesm1-3-ll"><td>UKESM1-3-LL</td><td>UKNCSP</td><td>g110</td>
+<td class="num">1 / 1</td><td>v20261002</td>
+<td><span class="b downloaded">downloaded</span></td></tr>
+
+</table></div>
+<p class="muted">Path: <code>/glade/campaign/cgd/cas/CMIP7/piControl/Amon/pctisccp_tavg-u-hxy-cl/&lt;model&gt;/&lt;member&gt;/&lt;grid&gt;/</code></p>
+</details>
+
+
 <h3 id="Amon-pr_tavg-u-hxy-u">Amon · <code>pr_tavg-u-hxy-u</code></h3>
 <p class="muted">Precipitation [kg m-2 s-1]</p>
 
@@ -3781,7 +4146,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">20 / 25</td><td>v20190429</td>
+<td class="num">21 / 25</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
@@ -3905,7 +4270,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">20 / 25</td><td>v20190429</td>
+<td class="num">21 / 25</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
@@ -4025,7 +4390,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">20 / 25</td><td>v20190429</td>
+<td class="num">21 / 25</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
@@ -4249,7 +4614,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">20 / 25</td><td>v20190429</td>
+<td class="num">21 / 25</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
@@ -4377,7 +4742,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">20 / 25</td><td>v20190429</td>
+<td class="num">21 / 25</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
@@ -4573,7 +4938,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">20 / 25</td><td>v20190429</td>
+<td class="num">21 / 25</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
@@ -4769,7 +5134,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">20 / 25</td><td>v20190429</td>
+<td class="num">21 / 25</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
@@ -4953,7 +5318,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">20 / 25</td><td>v20190429</td>
+<td class="num">21 / 25</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
@@ -5141,7 +5506,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">20 / 25</td><td>v20190429</td>
+<td class="num">21 / 25</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
@@ -5325,7 +5690,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">20 / 25</td><td>v20190429</td>
+<td class="num">21 / 25</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
@@ -5513,7 +5878,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">20 / 25</td><td>v20190429</td>
+<td class="num">21 / 25</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
@@ -5709,7 +6074,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">20 / 25</td><td>v20190429</td>
+<td class="num">21 / 25</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
@@ -5905,7 +6270,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">20 / 25</td><td>v20190429</td>
+<td class="num">21 / 25</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
@@ -6101,7 +6466,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">20 / 25</td><td>v20190429</td>
+<td class="num">21 / 25</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
@@ -6297,7 +6662,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">20 / 25</td><td>v20190429</td>
+<td class="num">21 / 25</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
@@ -6493,7 +6858,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">20 / 25</td><td>v20190429</td>
+<td class="num">21 / 25</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
@@ -6689,7 +7054,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">20 / 25</td><td>v20190429</td>
+<td class="num">21 / 25</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
@@ -6985,7 +7350,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">20 / 25</td><td>v20190429</td>
+<td class="num">21 / 25</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
@@ -7110,7 +7475,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
 <td class="num">19 / 24</td><td>v20190429</td>
-<td><span class="b available">available</span></td></tr>
+<td><span class="b available">available</span> <span class="b failing" title="ta_tavg-p19-hxy-air_mon_glb_g120_CanESM5-1_historical_r5i1p2f1_187101-188012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM5-1/historical/r5i1p2f1/glb/mon/ta/tavg-p19-hxy-air/g120/v20190429/ta_tavg-p19-hxy-air_mon_glb_g120_CanESM5-1_historical_r5i1p2f1_187101-188012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x14909ca71d30&gt;, &#39;Conne">⚠ download failing</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
 <td class="num">25 / 25</td><td>v20260629</td>
@@ -7297,7 +7662,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">19 / 25</td><td>v20190429</td>
+<td class="num">20 / 25</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
@@ -7738,7 +8103,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
 <td class="num">19 / 24</td><td>v20190429</td>
-<td><span class="b available">available</span></td></tr>
+<td><span class="b available">available</span> <span class="b failing" title="tauu_tavg-u-hxy-u_mon_glb_g120_CanESM5-1_historical_r5i1p2f1_185001-190012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM5-1/historical/r5i1p2f1/glb/mon/tauu/tavg-u-hxy-u/g120/v20190429/tauu_tavg-u-hxy-u_mon_glb_g120_CanESM5-1_historical_r5i1p2f1_185001-190012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x14909c6be240&gt;, &#39;Connection ">⚠ download failing</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
 <td class="num">25 / 25</td><td>v20260629</td>
@@ -7865,7 +8230,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">19 / 24</td><td>v20190429</td>
+<td class="num">20 / 24</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
@@ -8061,7 +8426,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">18 / 24</td><td>v20190429</td>
+<td class="num">19 / 24</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
@@ -8186,7 +8551,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
 <td class="num">18 / 24</td><td>v20190429</td>
-<td><span class="b available">available</span></td></tr>
+<td><span class="b available">available</span> <span class="b failing" title="ua_tavg-p19-hxy-air_mon_glb_g120_CanESM5-1_historical_r4i1p2f1_188101-189012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM5-1/historical/r4i1p2f1/glb/mon/ua/tavg-p19-hxy-air/g120/v20190429/ua_tavg-p19-hxy-air_mon_glb_g120_CanESM5-1_historical_r4i1p2f1_188101-189012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x14909c7cb650&gt;, &#39;Conne">⚠ download failing</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
 <td class="num">25 / 25</td><td>v20260629</td>
@@ -8306,7 +8671,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
 <td class="num">18 / 25</td><td>v20190429</td>
-<td><span class="b available">available</span></td></tr>
+<td><span class="b available">available</span> <span class="b failing" title="uas_tavg-h10m-hxy-u_mon_glb_g120_CanESM5-1_historical_r4i1p2f1_185001-190012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM5-1/historical/r4i1p2f1/glb/mon/uas/tavg-h10m-hxy-u/g120/v20190429/uas_tavg-h10m-hxy-u_mon_glb_g120_CanESM5-1_historical_r4i1p2f1_185001-190012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x14909c6964b0&gt;, &#39;Conne">⚠ download failing</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
 <td class="num">25 / 25</td><td>v20260629</td>
@@ -8422,7 +8787,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
 <td class="num">18 / 24</td><td>v20190429</td>
-<td><span class="b available">available</span></td></tr>
+<td><span class="b available">available</span> <span class="b failing" title="va_tavg-p19-hxy-air_mon_glb_g120_CanESM5-1_historical_r5i1p2f1_185001-186012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM5-1/historical/r5i1p2f1/glb/mon/va/tavg-p19-hxy-air/g120/v20190429/va_tavg-p19-hxy-air_mon_glb_g120_CanESM5-1_historical_r5i1p2f1_185001-186012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x1490b4d0d3d0&gt;, &#39;Conne">⚠ download failing</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
 <td class="num">25 / 25</td><td>v20260629</td>
@@ -8541,7 +8906,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">18 / 25</td><td>v20190429</td>
+<td class="num">19 / 25</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
@@ -8657,7 +9022,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">17 / 25</td><td>v20190429</td>
+<td class="num">18 / 25</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
@@ -8773,8 +9138,8 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">12 / 25</td><td>v20190429</td>
-<td><span class="b available">available</span> <span class="b failing" title="zg_tavg-p19-hxy-air_mon_glb_g120_CanESM5-1_historical_r3i1p2f1_187101-188012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM5-1/historical/r3i1p2f1/glb/mon/zg/tavg-p19-hxy-air/g120/v20190429/zg_tavg-p19-hxy-air_mon_glb_g120_CanESM5-1_historical_r3i1p2f1_187101-188012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x152f1befee70&gt;, &#39;Conne">⚠ download failing</span></td></tr>
+<td class="num">14 / 25</td><td>v20190429</td>
+<td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
 <td class="num">25 / 25</td><td>v20260629</td>
@@ -8865,11 +9230,11 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g127</td>
-<td class="num">4 / 10</td><td>v20190429</td>
+<td class="num">5 / 10</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g147</td>
-<td class="num">3 / 10</td><td>v20260629</td>
+<td class="num">4 / 10</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="ukcm2-0-ll"><td>UKCM2-0-LL</td><td>UKNCSP</td><td>g126</td>
@@ -9425,8 +9790,8 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g147</td>
-<td class="num">2 / 10</td><td>v20260629</td>
-<td><span class="b available">available</span> <span class="b failing" title="agessc_tavg-ol-hxy-sea_mon_glb_g147_CanESM6-0-MR_historical_r3i1p1f1_185001-186012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r3i1p1f1/glb/mon/agessc/tavg-ol-hxy-sea/g147/v20260629/agessc_tavg-ol-hxy-sea_mon_glb_g147_CanESM6-0-MR_historical_r3i1p1f1_185001-186012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x152">⚠ download failing</span></td></tr>
+<td class="num">4 / 10</td><td>v20260629</td>
+<td><span class="b available">available</span></td></tr>
 
 </table></div>
 <p class="muted">Path: <code>/glade/campaign/cgd/cas/CMIP7/historical/Omon/agessc_tavg-ol-hxy-sea/&lt;model&gt;/&lt;member&gt;/&lt;grid&gt;/</code></p>
@@ -9477,7 +9842,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g147</td>
-<td class="num">3 / 10</td><td>v20260629</td>
+<td class="num">4 / 10</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="ukesm1-3-ll"><td>UKESM1-3-LL</td><td>UKNCSP</td><td>g126</td>
@@ -9529,7 +9894,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g147</td>
-<td class="num">3 / 5</td><td>v20260629</td>
+<td class="num">4 / 5</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 </table></div>
@@ -9557,7 +9922,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g147</td>
-<td class="num">3 / 10</td><td>v20260629</td>
+<td class="num">4 / 10</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="ukesm1-3-ll"><td>UKESM1-3-LL</td><td>UKNCSP</td><td>g126</td>
@@ -9629,11 +9994,11 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g127</td>
-<td class="num">4 / 10</td><td>v20190429</td>
+<td class="num">5 / 10</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g147</td>
-<td class="num">3 / 10</td><td>v20260629</td>
+<td class="num">4 / 10</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="cas-esm2-1-csm"><td>CAS-ESM2-1-CSM</td><td>CAS</td><td>g207</td>
@@ -9705,7 +10070,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g147</td>
-<td class="num">3 / 10</td><td>v20260629</td>
+<td class="num">4 / 10</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="ukesm1-3-ll"><td>UKESM1-3-LL</td><td>UKNCSP</td><td>g126</td>
@@ -9761,12 +10126,12 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g127</td>
-<td class="num">4 / 10</td><td>v20190429</td>
+<td class="num">5 / 10</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g147</td>
 <td class="num">3 / 10</td><td>v20260629</td>
-<td><span class="b available">available</span></td></tr>
+<td><span class="b available">available</span> <span class="b failing" title="mlotst_tavg-u-hxy-sea_mon_glb_g147_CanESM6-0-MR_historical_r4i1p1f1_190101-200012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r4i1p1f1/glb/mon/mlotst/tavg-u-hxy-sea/g147/v20260629/mlotst_tavg-u-hxy-sea_mon_glb_g147_CanESM6-0-MR_historical_r4i1p1f1_190101-200012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x14909c">⚠ download failing</span></td></tr>
 
 <tr data-m="cas-esm2-1-csm"><td>CAS-ESM2-1-CSM</td><td>CAS</td><td>g207</td>
 <td class="num">1 / 1</td><td>v20260910</td>
@@ -9894,7 +10259,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g147</td>
 <td class="num">3 / 10</td><td>v20260629</td>
-<td><span class="b available">available</span></td></tr>
+<td><span class="b available">available</span> <span class="b failing" title="o2_tavg-ol-hxy-sea_mon_glb_g147_CanESM6-0-MR_historical_r4i1p1f1_185001-186012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r4i1p1f1/glb/mon/o2/tavg-ol-hxy-sea/g147/v20260629/o2_tavg-ol-hxy-sea_mon_glb_g147_CanESM6-0-MR_historical_r4i1p1f1_185001-186012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x14909ca4c530&gt;, ">⚠ download failing</span></td></tr>
 
 <tr data-m="ukesm1-3-ll"><td>UKESM1-3-LL</td><td>UKNCSP</td><td>g126</td>
 <td class="num">3 / 3</td><td>v20261019, v20261022, v20261030</td>
@@ -9950,10 +10315,10 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g127</td>
 <td class="num">4 / 10</td><td>v20190429</td>
-<td><span class="b available">available</span></td></tr>
+<td><span class="b available">available</span> <span class="b failing" title="so_tavg-ol-hxy-sea_mon_glb_g127_CanESM5-1_historical_r4i1p2f1_186101-187012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM5-1/historical/r4i1p2f1/glb/mon/so/tavg-ol-hxy-sea/g127/v20190429/so_tavg-ol-hxy-sea_mon_glb_g127_CanESM5-1_historical_r4i1p2f1_186101-187012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x14909c005130&gt;, &#39;Connecti">⚠ download failing</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g147</td>
-<td class="num">3 / 10</td><td>v20260629</td>
+<td class="num">4 / 10</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="cas-esm2-1-csm"><td>CAS-ESM2-1-CSM</td><td>CAS</td><td>g207</td>
@@ -10029,11 +10394,11 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g127</td>
-<td class="num">4 / 10</td><td>v20190429</td>
+<td class="num">5 / 10</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g147</td>
-<td class="num">3 / 10</td><td>v20260629</td>
+<td class="num">4 / 10</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="cas-esm2-1-csm"><td>CAS-ESM2-1-CSM</td><td>CAS</td><td>g207</td>
@@ -10109,7 +10474,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g147</td>
-<td class="num">3 / 10</td><td>v20260629</td>
+<td class="num">4 / 10</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="ukesm1-3-ll"><td>UKESM1-3-LL</td><td>UKNCSP</td><td>g126</td>
@@ -10161,7 +10526,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g148</td>
-<td class="num">3 / 10</td><td>v20260629</td>
+<td class="num">4 / 10</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="cas-esm2-1-csm"><td>CAS-ESM2-1-CSM</td><td>CAS</td><td>g207</td>
@@ -10221,11 +10586,11 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g128</td>
-<td class="num">4 / 10</td><td>v20190429</td>
+<td class="num">5 / 10</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g149</td>
-<td class="num">3 / 10</td><td>v20260629</td>
+<td class="num">4 / 10</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="cas-esm2-1-csm"><td>CAS-ESM2-1-CSM</td><td>CAS</td><td>g207</td>
@@ -10285,7 +10650,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g147</td>
-<td class="num">3 / 10</td><td>v20260629</td>
+<td class="num">4 / 10</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 </table></div>
@@ -10325,7 +10690,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g147</td>
-<td class="num">3 / 10</td><td>v20260629</td>
+<td class="num">4 / 10</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 </table></div>
@@ -10365,7 +10730,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g147</td>
-<td class="num">3 / 10</td><td>v20260629</td>
+<td class="num">4 / 10</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 </table></div>
@@ -10409,12 +10774,12 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g127</td>
-<td class="num">3 / 10</td><td>v20190429</td>
-<td><span class="b available">available</span> <span class="b failing" title="thetao_tavg-ol-hxy-sea_mon_glb_g127_CanESM5-1_historical_r3i1p2f1_185001-186012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM5-1/historical/r3i1p2f1/glb/mon/thetao/tavg-ol-hxy-sea/g127/v20190429/thetao_tavg-ol-hxy-sea_mon_glb_g127_CanESM5-1_historical_r3i1p2f1_185001-186012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x152f11ebb530">⚠ download failing</span></td></tr>
+<td class="num">5 / 10</td><td>v20190429</td>
+<td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g147</td>
-<td class="num">2 / 10</td><td>v20260629</td>
-<td><span class="b available">available</span> <span class="b failing" title="thetao_tavg-ol-hxy-sea_mon_glb_g147_CanESM6-0-MR_historical_r3i1p1f1_185001-186012.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r3i1p1f1/glb/mon/thetao/tavg-ol-hxy-sea/g147/v20260629/thetao_tavg-ol-hxy-sea_mon_glb_g147_CanESM6-0-MR_historical_r3i1p1f1_185001-186012.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x152">⚠ download failing</span></td></tr>
+<td class="num">4 / 10</td><td>v20260629</td>
+<td><span class="b available">available</span></td></tr>
 
 <tr data-m="cas-esm2-1-csm"><td>CAS-ESM2-1-CSM</td><td>CAS</td><td>g207</td>
 <td class="num">1 / 1</td><td>v20260910</td>
@@ -10489,11 +10854,11 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g127</td>
-<td class="num">4 / 10</td><td>v20190429</td>
+<td class="num">5 / 10</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g147</td>
-<td class="num">3 / 10</td><td>v20260629</td>
+<td class="num">4 / 10</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="cas-esm2-1-csm"><td>CAS-ESM2-1-CSM</td><td>CAS</td><td>g207</td>
@@ -10569,7 +10934,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g147</td>
-<td class="num">3 / 10</td><td>v20260629</td>
+<td class="num">4 / 10</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="cas-esm2-1-csm"><td>CAS-ESM2-1-CSM</td><td>CAS</td><td>g207</td>
@@ -10645,7 +11010,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g147</td>
-<td class="num">3 / 10</td><td>v20260629</td>
+<td class="num">4 / 10</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="ukesm1-3-ll"><td>UKESM1-3-LL</td><td>UKNCSP</td><td>g126</td>
@@ -10693,11 +11058,11 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g127</td>
-<td class="num">4 / 10</td><td>v20190429</td>
+<td class="num">5 / 10</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g147</td>
-<td class="num">3 / 10</td><td>v20260629</td>
+<td class="num">4 / 10</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="cas-esm2-1-csm"><td>CAS-ESM2-1-CSM</td><td>CAS</td><td>g207</td>
@@ -10773,11 +11138,11 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g127</td>
-<td class="num">4 / 10</td><td>v20190429</td>
+<td class="num">5 / 10</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g147</td>
-<td class="num">3 / 10</td><td>v20260629</td>
+<td class="num">4 / 10</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 </table></div>
@@ -10829,11 +11194,11 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g127</td>
-<td class="num">4 / 10</td><td>v20190429</td>
+<td class="num">5 / 10</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g147</td>
-<td class="num">3 / 10</td><td>v20260629</td>
+<td class="num">4 / 10</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="cas-esm2-1-csm"><td>CAS-ESM2-1-CSM</td><td>CAS</td><td>g207</td>
@@ -10913,11 +11278,11 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g127</td>
-<td class="num">4 / 10</td><td>v20190429</td>
+<td class="num">5 / 10</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g147</td>
-<td class="num">3 / 10</td><td>v20260629</td>
+<td class="num">4 / 10</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="cas-esm2-1-csm"><td>CAS-ESM2-1-CSM</td><td>CAS</td><td>g207</td>
@@ -11189,12 +11554,12 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">4 / 10</td><td>v20190429</td>
+<td class="num">5 / 10</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">2 / 10</td><td>v20260629</td>
-<td><span class="b available">available</span> <span class="b failing" title="clt_tavg-u-hxy-u_day_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_19810101-20001231.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r3i1p1f1/glb/day/clt/tavg-u-hxy-u/g150/v20260629/clt_tavg-u-hxy-u_day_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_19810101-20001231.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x152f11ebb530&gt;">⚠ download failing</span></td></tr>
+<td class="num">4 / 10</td><td>v20260629</td>
+<td><span class="b available">available</span></td></tr>
 
 <tr data-m="kace-2-0-g"><td>KACE-2-0-G</td><td>NIMS-KMA</td><td>g110</td>
 <td class="num">3 / 3</td><td>v20260831, v20261020</td>
@@ -11261,12 +11626,12 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">3 / 10</td><td>v20190429</td>
-<td><span class="b available">available</span> <span class="b failing" title="huss_tavg-h2m-hxy-u_day_glb_g120_CanESM5-1_historical_r3i1p2f1_19410101-19601231.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM5-1/historical/r3i1p2f1/glb/day/huss/tavg-h2m-hxy-u/g120/v20190429/huss_tavg-h2m-hxy-u_day_glb_g120_CanESM5-1_historical_r3i1p2f1_19410101-19601231.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x152f11e49af0&gt;">⚠ download failing</span></td></tr>
+<td class="num">5 / 10</td><td>v20190429</td>
+<td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">2 / 10</td><td>v20260629</td>
-<td><span class="b available">available</span> <span class="b failing" title="huss_tavg-h2m-hxy-u_day_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_18610101-18801231.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r3i1p1f1/glb/day/huss/tavg-h2m-hxy-u/g150/v20260629/huss_tavg-h2m-hxy-u_day_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_18610101-18801231.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x152f">⚠ download failing</span></td></tr>
+<td class="num">3 / 10</td><td>v20260629</td>
+<td><span class="b available">available</span> <span class="b failing" title="huss_tavg-h2m-hxy-u_day_glb_g150_CanESM6-0-MR_historical_r4i1p1f1_18610101-18801231.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r4i1p1f1/glb/day/huss/tavg-h2m-hxy-u/g150/v20260629/huss_tavg-h2m-hxy-u_day_glb_g150_CanESM6-0-MR_historical_r4i1p1f1_18610101-18801231.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x1490">⚠ download failing</span></td></tr>
 
 <tr data-m="kace-2-0-g"><td>KACE-2-0-G</td><td>NIMS-KMA</td><td>g110</td>
 <td class="num">3 / 3</td><td>v20260831, v20261020</td>
@@ -11334,11 +11699,12 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
 <td class="num">3 / 10</td><td>v20190429</td>
-<td><span class="b available">available</span> <span class="b failing" title="pr_tavg-u-hxy-u_day_glb_g120_CanESM5-1_historical_r3i1p2f1_18500101-18601231.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM5-1/historical/r3i1p2f1/glb/day/pr/tavg-u-hxy-u/g120/v20190429/pr_tavg-u-hxy-u_day_glb_g120_CanESM5-1_historical_r3i1p2f1_18500101-18601231.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x152f12278230&gt;, &#39;Connectio">⚠ download failing</span></td></tr>
+<td><span class="b available">available</span> <span class="b failing" title="pr_tavg-u-hxy-u_day_glb_g120_CanESM5-1_historical_r3i1p2f1_18810101-19001231.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM5-1/historical/r3i1p2f1/glb/day/pr/tavg-u-hxy-u/g120/v20190429/pr_tavg-u-hxy-u_day_glb_g120_CanESM5-1_historical_r3i1p2f1_18810101-19001231.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x14909c910c50&gt;, &#39;Connectio
+pr_tavg-u-hxy-u_day_glb_g120_CanESM5-1_historical_r4i1p2f1_18610101-18801231.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM5-1/historical/r4i1p2f1/glb/day/pr/tavg-u-hxy-u/g120/v20190429/pr_tavg-u-hxy-u_day_glb_g120_CanESM5-1_historical_r4i1p2f1_18610101-18801231.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x14909ceac950&gt;, &#39;Connectio">⚠ download failing</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
 <td class="num">3 / 10</td><td>v20260629</td>
-<td><span class="b available">available</span></td></tr>
+<td><span class="b available">available</span> <span class="b failing" title="pr_tavg-u-hxy-u_day_glb_g150_CanESM6-0-MR_historical_r4i1p1f1_18500101-18601231.nc: all attempts failed (404 Client Error: Not Found for url: https://esgf-node.ornl.gov/thredds/fileServer/css03_data/css03_data/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r4i1p1f1/glb/day/pr/tavg-u-hxy-u/g150/v20260629/pr_tavg-u-hxy-u_day_glb_g150_CanESM6-0-MR_historical_r4i1p1f1_18500101-18601231.nc); pr_tavg-u-hxy-u_day_glb_g150_CanESM6-0-MR_historical_r4i1p1f1_18810101-19001231.nc: all attempts failed (40">⚠ download failing</span></td></tr>
 
 <tr data-m="kace-2-0-g"><td>KACE-2-0-G</td><td>NIMS-KMA</td><td>g110</td>
 <td class="num">2 / 2</td><td>v20260831, v20261020</td>
@@ -11401,7 +11767,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">3 / 10</td><td>v20260629</td>
+<td class="num">4 / 10</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="kace-2-0-g"><td>KACE-2-0-G</td><td>NIMS-KMA</td><td>g110</td>
@@ -11465,11 +11831,11 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">4 / 10</td><td>v20190429</td>
+<td class="num">5 / 10</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">3 / 10</td><td>v20260629</td>
+<td class="num">4 / 10</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="kace-2-0-g"><td>KACE-2-0-G</td><td>NIMS-KMA</td><td>g110</td>
@@ -11537,11 +11903,11 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">4 / 10</td><td>v20190429</td>
+<td class="num">5 / 10</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">3 / 10</td><td>v20260629</td>
+<td class="num">4 / 10</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="kace-2-0-g"><td>KACE-2-0-G</td><td>NIMS-KMA</td><td>g110</td>
@@ -11609,11 +11975,11 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">4 / 10</td><td>v20190429</td>
+<td class="num">5 / 10</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">2 / 10</td><td>v20260629</td>
+<td class="num">3 / 10</td><td>v20260629</td>
 <td><span class="b available">available</span> <span class="b failing" title="sfcWind_tavg-h10m-hxy-u_day_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_18500101-18601231.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r3i1p1f1/glb/day/sfcWind/tavg-h10m-hxy-u/g150/v20260629/sfcWind_tavg-h10m-hxy-u_day_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_18500101-18601231.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection obje">⚠ download failing</span></td></tr>
 
 <tr data-m="kace-2-0-g"><td>KACE-2-0-G</td><td>NIMS-KMA</td><td>g110</td>
@@ -11677,8 +12043,8 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">2 / 10</td><td>v20260629</td>
-<td><span class="b available">available</span></td></tr>
+<td class="num">3 / 10</td><td>v20260629</td>
+<td><span class="b available">available</span> <span class="b failing" title="ta_tavg-850hPa-hxy-air_day_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_18500101-18601231.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r3i1p1f1/glb/day/ta/tavg-850hPa-hxy-air/g150/v20260629/ta_tavg-850hPa-hxy-air_day_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_18500101-18601231.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object ">⚠ download failing</span></td></tr>
 
 <tr data-m="ukcm2-0-ll"><td>UKCM2-0-LL</td><td>UKNCSP</td><td>g110</td>
 <td class="num">17 / 17</td><td>v20260909, v20261106, v20261116, v20261123, v20261124, v20261127</td>
@@ -11726,11 +12092,12 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
 <td class="num">3 / 10</td><td>v20190429</td>
-<td><span class="b available">available</span></td></tr>
+<td><span class="b available">available</span> <span class="b failing" title="tas_tavg-h2m-hxy-u_day_glb_g120_CanESM5-1_historical_r3i1p2f1_18500101-18601231.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM5-1/historical/r3i1p2f1/glb/day/tas/tavg-h2m-hxy-u/g120/v20190429/tas_tavg-h2m-hxy-u_day_glb_g120_CanESM5-1_historical_r3i1p2f1_18500101-18601231.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x14909cec9610&gt;, &#39;
+tas_tavg-h2m-hxy-u_day_glb_g120_CanESM5-1_historical_r4i1p2f1_20010101-20201231.nc: all attempts failed (HTTPSConnectionPool(host=&#39;crd-esgf-drc.ec.gc.ca&#39;, port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM5-1/historical/r4i1p2f1/glb/day/tas/tavg-h2m-hxy-u/g120/v20190429/tas_tavg-h2m-hxy-u_day_glb_g120_CanESM5-1_historical_r4i1p2f1_20010101-20201231.nc (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x14909ceae0f0&gt;, &#39;">⚠ download failing</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">2 / 10</td><td>v20260629</td>
-<td><span class="b available">available</span></td></tr>
+<td class="num">3 / 10</td><td>v20260629</td>
+<td><span class="b available">available</span> <span class="b failing" title="tas_tavg-h2m-hxy-u_day_glb_g150_CanESM6-0-MR_historical_r4i1p1f1_18500101-18601231.nc: all attempts failed (404 Client Error: Not Found for url: https://esgf-node.ornl.gov/thredds/fileServer/css03_data/css03_data/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/historical/r4i1p1f1/glb/day/tas/tavg-h2m-hxy-u/g150/v20260629/tas_tavg-h2m-hxy-u_day_glb_g150_CanESM6-0-MR_historical_r4i1p1f1_18500101-18601231.nc)">⚠ download failing</span></td></tr>
 
 <tr data-m="kace-2-0-g"><td>KACE-2-0-G</td><td>NIMS-KMA</td><td>g110</td>
 <td class="num">3 / 3</td><td>v20260831, v20261020</td>
@@ -11797,11 +12164,11 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">3 / 10</td><td>v20190429</td>
+<td class="num">4 / 10</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">2 / 10</td><td>v20260629</td>
+<td class="num">3 / 10</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="kace-2-0-g"><td>KACE-2-0-G</td><td>NIMS-KMA</td><td>g110</td>
@@ -11869,11 +12236,11 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">3 / 10</td><td>v20190429</td>
+<td class="num">4 / 10</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">2 / 10</td><td>v20260629</td>
+<td class="num">3 / 10</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="kace-2-0-g"><td>KACE-2-0-G</td><td>NIMS-KMA</td><td>g110</td>
@@ -11941,11 +12308,11 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">3 / 10</td><td>v20190429</td>
+<td class="num">4 / 10</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">2 / 10</td><td>v20260629</td>
+<td class="num">3 / 10</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="kace-2-0-g"><td>KACE-2-0-G</td><td>NIMS-KMA</td><td>g110</td>
@@ -12013,11 +12380,11 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <td><span class="b downloaded">downloaded</span></td></tr>
 
 <tr data-m="canesm5-1"><td>CanESM5-1</td><td>CCCma</td><td>g120</td>
-<td class="num">3 / 10</td><td>v20190429</td>
+<td class="num">4 / 10</td><td>v20190429</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">2 / 10</td><td>v20260629</td>
+<td class="num">3 / 10</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="kace-2-0-g"><td>KACE-2-0-G</td><td>NIMS-KMA</td><td>g110</td>
@@ -12081,7 +12448,7 @@ dryoa_tavg-u-hxy-u_mon_glb_g150_CanESM6-0-MR_historical_r3i1p1f1_185001-190012.n
 <tr><th>Model</th><th>Institution</th><th>Grid</th><th class="num">Members (dl / avail)</th><th>Version(s)</th><th>Status</th></tr>
 
 <tr data-m="canesm6-0-mr"><td>CanESM6-0-MR</td><td>CCCma</td><td>g150</td>
-<td class="num">2 / 10</td><td>v20260629</td>
+<td class="num">3 / 10</td><td>v20260629</td>
 <td><span class="b available">available</span></td></tr>
 
 <tr data-m="ukcm2-0-ll"><td>UKCM2-0-LL</td><td>UKNCSP</td><td>g110</td>
