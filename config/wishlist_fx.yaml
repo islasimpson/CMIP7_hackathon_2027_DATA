@@ -9,7 +9,7 @@ defaults:
   members: 1
 
 requests:
-  - experiments: [historical, piControl, scen7-m, amip, abrupt-4xCO2, 1pctCO2]
+  - experiments: [historical, esm-hist, piControl, amip, scen7-m, abrupt-4xCO2, 1pctCO2]
     frequency: fx
     variables:
       - areacella_ti-u-hxy-u      # atmosphere grid-cell area
