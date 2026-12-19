@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18 08:50 UTC",
+ "generated": "2026-12-19 07:07 UTC",
  "archive_root": "/glade/campaign/cgd/cas/CMIP7",
  "stac_url": "https://api.stac.esgf.ceda.ac.uk",
  "wishlist": [
@@ -17279,7 +17279,7 @@
    "activity": "CMIP",
    "long_name": "Zooplankton Carbon Concentration",
    "units": "mol m-3",
-   "error": "zooc_tavg-ol-hxy-sea_mon_glb_g118_ACCESS-ESM1-6_esm-hist_r12i1p1f1_200001-200912.nc: all attempts failed (503 Server Error: Service Unavailable for url: https://esgf.nci.org.au/thredds/fileServer/esgcet/master/MIP-DRS7/CMIP7/CMIP/ACCESS-Consortium/ACCESS-ESM1-6/esm-hist/r12i1p1f1/glb/mon/zooc/tavg-ol-hxy-sea/g118/v20261124/zooc_tavg-ol-hxy-sea_mon_glb_g118_ACCESS-ESM1-6_esm-hist_r12i1p1f1_200001-200912.nc)",
+   "error": "zooc_tavg-ol-hxy-sea_mon_glb_g118_ACCESS-ESM1-6_esm-hist_r12i1p1f1_200001-200912.nc: all attempts failed (('Connection broken: IncompleteRead(65668113 bytes read, 141141724 more expected)', IncompleteRead(65668113 bytes read, 141141724 more expected)))",
    "globus": "https://app.globus.org/file-manager?origin_id=1c2cce26-f869-4c61-8cbe-7a856324a72b&origin_path=/esgcet/master/MIP-DRS7/CMIP7/CMIP/ACCESS-Consortium/ACCESS-ESM1-6/esm-hist/r12i1p1f1/glb/mon/zooc/tavg-ol-hxy-sea/g118/v20261124/",
    "path": "/glade/campaign/cgd/cas/CMIP7/esm-hist/Omon/zooc_tavg-ol-hxy-sea/ACCESS-ESM1-6/r12i1p1f1/g118"
   },
@@ -42059,7 +42059,7 @@
    "activity": "CMIP",
    "long_name": "Downward Heat Flux at Sea Water Surface",
    "units": "W m-2",
-   "error": "hfds_tavg-u-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_650001-660012.nc: all attempts failed (size mismatch 266028724 != 266094704); hfds_tavg-u-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_660101-670012.nc: all attempts failed (size mismatch 263392939 != 263458919); hfds_tavg-u-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_680101-690012.nc: all attempts failed (size mismatch 263409428 != 263475408); hfds_tavg-u-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_670101-680012.nc: ",
+   "error": "hfds_tavg-u-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_650001-660012.nc: all attempts failed (size mismatch 266028724 != 266094704); hfds_tavg-u-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_660101-670012.nc: all attempts failed (size mismatch 263392939 != 263458919); hfds_tavg-u-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_670101-680012.nc: all attempts failed (size mismatch 263403480 != 263469460); hfds_tavg-u-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_680101-690012.nc: ",
    "globus": "",
    "path": "/glade/campaign/cgd/cas/CMIP7/piControl/Omon/hfds_tavg-u-hxy-sea/CanESM5-1/r1i1p2f1/g127"
   },
@@ -42239,7 +42239,7 @@
    "activity": "CMIP",
    "long_name": "Ocean Mixed Layer Thickness Defined by Delta Sigma T of 0.03 kg m-3 referenced to the model level closest to 10 m depth",
    "units": "m",
-   "error": "mlotst_tavg-u-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_660101-670012.nc: all attempts failed (size mismatch 255942077 != 256008031); mlotst_tavg-u-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_650001-660012.nc: all attempts failed (size mismatch 258483012 != 258548966); mlotst_tavg-u-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_680101-690012.nc: all attempts failed (size mismatch 255982396 != 256048350); mlotst_tavg-u-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_670101-680",
+   "error": "mlotst_tavg-u-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_650001-660012.nc: all attempts failed (size mismatch 258483012 != 258548966); mlotst_tavg-u-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_660101-670012.nc: all attempts failed (size mismatch 255942077 != 256008031); mlotst_tavg-u-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_670101-680012.nc: all attempts failed (size mismatch 256033430 != 256099384); mlotst_tavg-u-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_690101-700",
    "globus": "",
    "path": "/glade/campaign/cgd/cas/CMIP7/piControl/Omon/mlotst_tavg-u-hxy-sea/CanESM5-1/r1i1p2f1/g127"
   },
@@ -42439,7 +42439,7 @@
    "activity": "CMIP",
    "long_name": "Sea Water Salinity",
    "units": "1E-03",
-   "error": "so_tavg-ol-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_660101-670012.nc: all attempts failed (HTTPSConnectionPool(host='crd-esgf-drc.ec.gc.ca', port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM5-1/piControl/r1i1p2f1/glb/mon/so/tavg-ol-hxy-sea/g127/v20190429/so_tavg-ol-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_660101-670012.nc (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x1531613d25a0>, 'Connection ",
+   "error": "so_tavg-ol-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_660101-670012.nc: all attempts failed (size mismatch 5947012753 != 5947011716); so_tavg-ol-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_670101-680012.nc: all attempts failed (size mismatch 5945302004 != 5945300967); so_tavg-ol-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_650001-660012.nc: all attempts failed (size mismatch 6006119172 != 6006118207); so_tavg-ol-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_690101-700012.nc",
    "globus": "",
    "path": "/glade/campaign/cgd/cas/CMIP7/piControl/Omon/so_tavg-ol-hxy-sea/CanESM5-1/r1i1p2f1/g127"
   },
@@ -43039,7 +43039,7 @@
    "activity": "CMIP",
    "long_name": "Sea Surface Temperature",
    "units": "degC",
-   "error": "tos_tavg-u-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_650001-660012.nc: all attempts failed (size mismatch 235224241 != 235290221); tos_tavg-u-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_660101-670012.nc: all attempts failed (size mismatch 232810518 != 232876498); tos_tavg-u-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_670101-680012.nc: all attempts failed (size mismatch 232700004 != 232765984); tos_tavg-u-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_690101-700012.nc: all ",
+   "error": "tos_tavg-u-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_650001-660012.nc: all attempts failed (size mismatch 235224241 != 235290221); tos_tavg-u-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_660101-670012.nc: all attempts failed (size mismatch 232810518 != 232876498); tos_tavg-u-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_670101-680012.nc: all attempts failed (size mismatch 232700004 != 232765984); tos_tavg-u-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_680101-690012.nc: all ",
    "globus": "",
    "path": "/glade/campaign/cgd/cas/CMIP7/piControl/Omon/tos_tavg-u-hxy-sea/CanESM5-1/r1i1p2f1/g127"
   },
@@ -43299,7 +43299,7 @@
    "activity": "CMIP",
    "long_name": "Sea Surface Height Above Geoid",
    "units": "m",
-   "error": "zos_tavg-u-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_650001-660012.nc: all attempts failed (size mismatch 236400760 != 236466749); zos_tavg-u-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_660101-670012.nc: all attempts failed (size mismatch 233318001 != 233383990); zos_tavg-u-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_670101-680012.nc: all attempts failed (size mismatch 233019872 != 233085861); zos_tavg-u-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_680101-690012.nc: all ",
+   "error": "zos_tavg-u-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_660101-670012.nc: all attempts failed (size mismatch 233318001 != 233383990); zos_tavg-u-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_650001-660012.nc: all attempts failed (size mismatch 236400760 != 236466749); zos_tavg-u-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_680101-690012.nc: all attempts failed (size mismatch 232780425 != 232846414); zos_tavg-u-hxy-sea_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_690101-700012.nc: all ",
    "globus": "",
    "path": "/glade/campaign/cgd/cas/CMIP7/piControl/Omon/zos_tavg-u-hxy-sea/CanESM5-1/r1i1p2f1/g127"
   },
@@ -43310,16 +43310,16 @@
    "source_id": "CanESM6-0-MR",
    "member": "r1i1p1f1",
    "grid": "g147",
-   "status": "available",
+   "status": "downloaded",
    "esgf_version": "20260629",
-   "local_version": "",
+   "local_version": "20260629",
    "nfiles": 10,
    "size_bytes": 2492427822,
    "institution": "CCCma",
    "activity": "CMIP",
    "long_name": "Sea Surface Height Above Geoid",
    "units": "m",
-   "error": "zos_tavg-u-hxy-sea_mon_glb_g147_CanESM6-0-MR_piControl_r1i1p1f1_630101-639912.nc: all attempts failed (HTTPSConnectionPool(host='crd-esgf-drc.ec.gc.ca', port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/piControl/r1i1p1f1/glb/mon/zos/tavg-u-hxy-sea/g147/v20260629/zos_tavg-u-hxy-sea_mon_glb_g147_CanESM6-0-MR_piControl_r1i1p1f1_630101-639912.nc (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x15316177f830>, 'Co",
+   "error": "",
    "globus": "",
    "path": "/glade/campaign/cgd/cas/CMIP7/piControl/Omon/zos_tavg-u-hxy-sea/CanESM6-0-MR/r1i1p1f1/g147"
   },
@@ -43419,7 +43419,7 @@
    "activity": "CMIP",
    "long_name": "Sea-Ice Area Percentage (Ocean Grid)",
    "units": "%",
-   "error": "siconc_tavg-u-hxy-u_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_650001-660012.nc: all attempts failed (HTTPSConnectionPool(host='crd-esgf-drc.ec.gc.ca', port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM5-1/piControl/r1i1p2f1/glb/mon/siconc/tavg-u-hxy-u/g127/v20190429/siconc_tavg-u-hxy-u_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_650001-660012.nc (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x153186a3cc80>, 'Connecti",
+   "error": "siconc_tavg-u-hxy-u_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_650001-660012.nc: all attempts failed (size mismatch 87015041 != 87081464); siconc_tavg-u-hxy-u_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_660101-670012.nc: all attempts failed (size mismatch 86301470 != 86367893); siconc_tavg-u-hxy-u_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_670101-680012.nc: all attempts failed (size mismatch 86432987 != 86499410); siconc_tavg-u-hxy-u_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_680101-690012.nc: all at",
    "globus": "",
    "path": "/glade/campaign/cgd/cas/CMIP7/piControl/SImon/siconc_tavg-u-hxy-u/CanESM5-1/r1i1p2f1/g127"
   },
@@ -43430,16 +43430,16 @@
    "source_id": "CanESM6-0-MR",
    "member": "r1i1p1f1",
    "grid": "g147",
-   "status": "available",
+   "status": "downloaded",
    "esgf_version": "20260629",
-   "local_version": "",
+   "local_version": "20260629",
    "nfiles": 10,
    "size_bytes": 827061668,
    "institution": "CCCma",
    "activity": "CMIP",
    "long_name": "Sea-Ice Area Percentage (Ocean Grid)",
    "units": "%",
-   "error": "siconc_tavg-u-hxy-u_mon_glb_g147_CanESM6-0-MR_piControl_r1i1p1f1_550101-560012.nc: all attempts failed (HTTPSConnectionPool(host='crd-esgf-drc.ec.gc.ca', port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR/piControl/r1i1p1f1/glb/mon/siconc/tavg-u-hxy-u/g147/v20260629/siconc_tavg-u-hxy-u_mon_glb_g147_CanESM6-0-MR_piControl_r1i1p1f1_550101-560012.nc (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x15316180d340>, ",
+   "error": "",
    "globus": "",
    "path": "/glade/campaign/cgd/cas/CMIP7/piControl/SImon/siconc_tavg-u-hxy-u/CanESM6-0-MR/r1i1p1f1/g147"
   },
@@ -43539,7 +43539,7 @@
    "activity": "CMIP",
    "long_name": "Sea-Ice Thickness",
    "units": "m",
-   "error": "sithick_tavg-u-hxy-si_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_660101-670012.nc: all attempts failed (HTTPSConnectionPool(host='crd-esgf-drc.ec.gc.ca', port=443): Max retries exceeded with url: /thredds/fileServer/esg_ng/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM5-1/piControl/r1i1p2f1/glb/mon/sithick/tavg-u-hxy-si/g127/v20190429/sithick_tavg-u-hxy-si_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_660101-670012.nc (Caused by ConnectTimeoutError(<urllib3.connection.HTTPSConnection object at 0x1531613eecf0>, 'Co",
+   "error": "sithick_tavg-u-hxy-si_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_650001-660012.nc: all attempts failed (size mismatch 77623083 != 77689388); sithick_tavg-u-hxy-si_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_660101-670012.nc: all attempts failed (size mismatch 77091859 != 77158164); sithick_tavg-u-hxy-si_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_670101-680012.nc: all attempts failed (size mismatch 77299834 != 77366139); sithick_tavg-u-hxy-si_mon_glb_g127_CanESM5-1_piControl_r1i1p2f1_690101-700012.nc",
    "globus": "",
    "path": "/glade/campaign/cgd/cas/CMIP7/piControl/SImon/sithick_tavg-u-hxy-si/CanESM5-1/r1i1p2f1/g127"
   },
