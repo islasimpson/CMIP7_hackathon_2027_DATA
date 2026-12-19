@@ -156,7 +156,7 @@ def plan(settings: Settings, requests_: list[Request], remote_all: list[RemoteDa
             v0 = versions[0]
             if (v0.experiment not in req.experiments or v0.frequency != req.frequency
                     or v0.region != req.region or not req.matches_branded(v0.branded)
-                    or not req.matches_model(v0.source)):
+                    or not req.matches_model(v0.source, v0.experiment)):
                 continue
             rel = dataset_relpath(settings, v0)
             retracted_versions.setdefault(rel, set()).update(v.version for v in versions if v.retracted)

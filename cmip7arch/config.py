@@ -79,6 +79,7 @@ class Request:
     models: list[str] | None = None
     exclude_models: list[str] = field(default_factory=list)
     model_members: dict[str, int] = field(default_factory=dict)  # per-model cap on members
+    exclude_experiments: dict[str, list[str]] = field(default_factory=dict)  # source_id -> experiments to skip
 
     def variable_roots(self) -> set[str]:
         """Root variable_ids to query ESGF with (the part before the first '_')."""
@@ -94,8 +95,10 @@ class Request:
             m = m.get(experiment, m.get("default", "all"))
         return m
 
-    def matches_model(self, source_id: str) -> bool:
+    def matches_model(self, source_id: str, experiment: str | None = None) -> bool:
         if self.models and source_id not in self.models:
+            return False
+        if experiment is not None and experiment in self.exclude_experiments.get(source_id, ()):
             return False
         return source_id not in self.exclude_models
 
@@ -123,6 +126,11 @@ def _validate(n: int, r: dict) -> None:
     mm = r.get("model_members") or {}
     if not isinstance(mm, dict) or not all(isinstance(v, int) and v > 0 for v in mm.values()):
         raise ValueError(f"{where}: 'model_members' must map source_id -> N, e.g. {{CanESM6-0-MR: 10}}")
+    ee = r.get("exclude_experiments") or {}
+    if not isinstance(ee, dict) or not all(isinstance(v, list) and all(isinstance(x, str) for x in v)
+                                           for v in ee.values()):
+        raise ValueError(f"{where}: 'exclude_experiments' must map source_id -> [experiments], "
+                         f"e.g. {{CanESM5-1: [piControl]}}")
 
 
 def all_wishlists() -> list[Path]:
@@ -166,5 +174,6 @@ def load_wishlist(path: Path | None = None) -> list[Request]:
             models=merged.get("models"),
             exclude_models=merged.get("exclude_models") or [],
             model_members=dict(merged.get("model_members") or {}),
+            exclude_experiments={k: list(v) for k, v in (merged.get("exclude_experiments") or {}).items()},
         ))
     return out

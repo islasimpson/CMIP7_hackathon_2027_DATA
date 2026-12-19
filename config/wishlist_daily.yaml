@@ -14,6 +14,8 @@ defaults:
   model_members:      # per-model cap on members (first N by r, i, p, f), for time/space
     CanESM5-1: 10
     CanESM6-0-MR: 10
+  exclude_experiments:  # model -> experiments to skip
+    CanESM5-1: [piControl]   # server files don't match the ESGF catalog (size/checksum); skipped Dec 19
   exclude_models:
     - UKCM2a-0-HH    # high-res: ~3.5 TB for these daily fields; skipped for now
 

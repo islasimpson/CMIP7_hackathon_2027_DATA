@@ -26,6 +26,8 @@
 #   exclude_models : optional list of source_ids to skip.
 #   model_members  : optional per-model cap on members, e.g. {CanESM6-0-MR: 10};
 #                 applied on top of members (first N by r, i, p, f).
+#   exclude_experiments : optional per-model list of experiments to skip,
+#                 e.g. {CanESM5-1: [piControl]}.
 #
 # Defaults applied to every request unless overridden in the request itself:
 defaults:
@@ -33,6 +35,8 @@ defaults:
   members:
     default: all        # all members for every experiment...
     piControl: 1        # ...except piControl: first member only
+  exclude_experiments:  # model -> experiments to skip
+    CanESM5-1: [piControl]   # server files don't match the ESGF catalog (size/checksum); skipped Dec 19
 
 requests:
   # Near-surface air temperature
