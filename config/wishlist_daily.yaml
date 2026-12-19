@@ -20,7 +20,7 @@ defaults:
     - UKCM2a-0-HH    # high-res: ~3.5 TB for these daily fields; skipped for now
 
 requests:
-  - experiments: [historical, esm-hist, piControl, scen7-m]
+  - experiments: [historical, esm-hist, piControl, amip, scen7-m]
     frequency: day
     variables:
       - pr_tavg-u-hxy-u           # precipitation (27 want it daily)
