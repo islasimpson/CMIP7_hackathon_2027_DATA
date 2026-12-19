@@ -37,5 +37,10 @@ requests:
       - prsn_tavg-u-hxy-u         # snowfall
       - zg_tavg-500hPa-hxy-air    # 500 hPa geopotential height
       - ta_tavg-850hPa-hxy-air    # 850 hPa temperature
+
+  # Daily SST and sea ice: not for amip (prescribed boundary conditions there)
+  - experiments: [historical, esm-hist, piControl, scen7-m]
+    frequency: day
+    variables:
       - siconc_tavg-u-hxy-u       # sea-ice concentration (stored under SIday)
       - tos_tavg-u-hxy-sea        # SST (stored under Oday)
