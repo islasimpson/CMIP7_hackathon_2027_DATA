@@ -36,11 +36,12 @@ defaults:
     default: all        # all members for every experiment...
     piControl: 1        # ...except piControl: first member only
   exclude_experiments:  # model -> experiments to skip
-    CanESM5-1: [piControl]   # server files don't match the ESGF catalog (size/checksum); skipped Dec 19
+    CanESM5-1: [piControl, scen7-h, scen7-vl]  # piControl: server files don't match the ESGF catalog (size/checksum); skipped Dec 19
+    CanESM6-0-MR: [scen7-h, scen7-vl]          # scen7-h/vl: slow server, later if time allows (Dec 19)
 
 requests:
   # Near-surface air temperature
-  - experiments: [historical, esm-hist, piControl, amip, scen7-m, abrupt-4xCO2, 1pctCO2]
+  - experiments: [historical, esm-hist, piControl, amip, scen7-m, scen7-h, scen7-vl, abrupt-4xCO2, 1pctCO2]
     frequency: mon
     variables:
       - tas_tavg-h2m-hxy-u        # monthly mean (CMIP6 Amon/tas)
@@ -49,14 +50,14 @@ requests:
       - ts_tavg-u-hxy-u           # monthly mean surface temperature
 
   # Single level hydrological quantities 
-  - experiments: [historical, esm-hist, piControl, amip, scen7-m]
+  - experiments: [historical, esm-hist, piControl, amip, scen7-m, scen7-h, scen7-vl]
     frequency: mon
     variables: [ pr_tavg-u-hxy-u, huss_tavg-h2m-hxy-u, hurs_tavg-h2m-hxy-u,
                  evspsbl_tavg-u-hxy-u, prc_tavg-u-hxy-u, prsn_tavg-u-hxy-u,
                  prw_tavg-u-hxy-u ]
 
   # TOA and surface radiative fluxes, latent and sensible heat fluxes
-  - experiments: [historical, esm-hist, piControl, amip, scen7-m, abrupt-4xCO2, 1pctCO2]
+  - experiments: [historical, esm-hist, piControl, amip, scen7-m, scen7-h, scen7-vl, abrupt-4xCO2, 1pctCO2]
     frequency: mon
     variables: [rsdt_tavg-u-hxy-u, rsut_tavg-u-hxy-u, rlut_tavg-u-hxy-u,
                 rsutcs_tavg-u-hxy-u, rlutcs_tavg-u-hxy-u, rtmt_tavg-u-hxy-u,
@@ -65,13 +66,13 @@ requests:
                 hfls_tavg-u-hxy-u, hfss_tavg-u-hxy-u]
 
   # Circulation related variables (single level)
-  - experiments: [historical, esm-hist, piControl, amip, scen7-m]
+  - experiments: [historical, esm-hist, piControl, amip, scen7-m, scen7-h, scen7-vl]
     frequency: mon
     variables: [ psl_tavg-u-hxy-u, ps_tavg-u-hxy-u, uas_tavg-h10m-hxy-u, vas_tavg-h10m-hxy-u,
                  sfcWind_tavg-h10m-hxy-u, tauu_tavg-u-hxy-u, tauv_tavg-u-hxy-u ]
 
   # Cloud related variables (single level)
-  - experiments: [historical, esm-hist, piControl, amip, scen7-m, abrupt-4xCO2, 1pctCO2]
+  - experiments: [historical, esm-hist, piControl, amip, scen7-m, scen7-h, scen7-vl, abrupt-4xCO2, 1pctCO2]
     frequency: mon
     variables: [clt_tavg-u-hxy-u, clivi_tavg-u-hxy-u, clwvi_tavg-u-hxy-u]
 
@@ -85,7 +86,7 @@ requests:
     exclude_models: [UKCM2a-0-HH]   # high-res: ~1.8 TB of clisccp; skipped for now
 
   # Monthly atmospheric fields on pressure levels
-  - experiments: [historical, esm-hist, piControl, amip, scen7-m]
+  - experiments: [historical, esm-hist, piControl, amip, scen7-m, scen7-h, scen7-vl]
     frequency: mon
     variables: [ta_tavg-p19-hxy-air, ua_tavg-p19-hxy-air, va_tavg-p19-hxy-air, 
                 zg_tavg-p19-hxy-air, wap_tavg-p19-hxy-air, hur_tavg-p19-hxy-air,
@@ -97,7 +98,7 @@ requests:
   # AOD, absorption AOD, emissions, wet/dry deposition, aerosol-free radiative
   # fluxes, cloud-top microphysics, column ozone. Not-yet-published fields are
   # picked up automatically when they appear. No piControl.
-  - experiments: [historical, esm-hist, amip, scen7-m]
+  - experiments: [historical, esm-hist, amip, scen7-m, scen7-h, scen7-vl]
     frequency: mon
     variables:
       - abs550aer_tavg-u-hxy-u

@@ -15,12 +15,13 @@ defaults:
     CanESM5-1: 10
     CanESM6-0-MR: 10
   exclude_experiments:  # model -> experiments to skip
-    CanESM5-1: [piControl]   # server files don't match the ESGF catalog (size/checksum); skipped Dec 19
+    CanESM5-1: [piControl, scen7-h, scen7-vl]  # piControl: server files don't match the ESGF catalog (size/checksum); skipped Dec 19
+    CanESM6-0-MR: [scen7-h, scen7-vl]          # scen7-h/vl: slow server, later if time allows (Dec 19)
   exclude_models:
     - UKCM2a-0-HH    # high-res: ~3.5 TB for these daily fields; skipped for now
 
 requests:
-  - experiments: [historical, esm-hist, piControl, amip, scen7-m]
+  - experiments: [historical, esm-hist, piControl, amip, scen7-m, scen7-h, scen7-vl]
     frequency: day
     variables:
       - pr_tavg-u-hxy-u           # precipitation (27 want it daily)
@@ -39,7 +40,7 @@ requests:
       - ta_tavg-850hPa-hxy-air    # 850 hPa temperature
 
   # Daily SST and sea ice: not for amip (prescribed boundary conditions there)
-  - experiments: [historical, esm-hist, piControl, scen7-m]
+  - experiments: [historical, esm-hist, piControl, scen7-m, scen7-h, scen7-vl]
     frequency: day
     variables:
       - siconc_tavg-u-hxy-u       # sea-ice concentration (stored under SIday)

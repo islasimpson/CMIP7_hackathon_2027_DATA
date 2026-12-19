@@ -7,9 +7,12 @@
 defaults:
   region: glb
   members: 1
+  exclude_experiments:  # CanESM scen7-h/vl: slow server, later if time allows (Dec 19)
+    CanESM5-1: [scen7-h, scen7-vl]
+    CanESM6-0-MR: [scen7-h, scen7-vl]
 
 requests:
-  - experiments: [historical, esm-hist, piControl, amip, scen7-m, abrupt-4xCO2, 1pctCO2]
+  - experiments: [historical, esm-hist, piControl, amip, scen7-m, scen7-h, scen7-vl, abrupt-4xCO2, 1pctCO2]
     frequency: fx
     variables:
       - areacella_ti-u-hxy-u      # atmosphere grid-cell area
