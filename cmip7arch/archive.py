@@ -147,6 +147,18 @@ def plan(settings: Settings, requests_: list[Request], remote_all: list[RemoteDa
     for ds in remote_all:
         by_base.setdefault(ds.base_id, []).append(ds)
 
+    # Members with a historical run, per model (published or already on disk), for
+    # experiments that should only take members matching a historical member.
+    mhm = settings.match_historical_members
+    hist_members: dict[str, set[str]] = {}
+    if mhm["experiments"] and mhm["models"]:
+        for ds in remote_all:
+            if ds.experiment == "historical" and ds.latest and not ds.retracted and ds.files:
+                hist_members.setdefault(ds.source, set()).add(ds.member)
+        for rel in local:
+            if len(rel.parts) >= 5 and rel.parts[0] == "historical":
+                hist_members.setdefault(rel.parts[3], set()).add(rel.parts[4])
+
     wanted: dict[Path, RemoteDataset] = {}
     rank: dict[Path, int] = {}
     retracted_versions: dict[Path, set[str]] = {}
@@ -167,6 +179,9 @@ def plan(settings: Settings, requests_: list[Request], remote_all: list[RemoteDa
             cand.setdefault((best.experiment, best.branded, best.source), []).append(best)
         # member selection
         for key, dss in cand.items():
+            if key[0] in mhm["experiments"] and key[2] in mhm["models"]:
+                hm = hist_members.get(key[2], set())
+                dss = [d for d in dss if d.member in hm]
             dss.sort(key=lambda d: _member_key(d.member))
             sel = req.members_for(key[0])
             if isinstance(sel, int):

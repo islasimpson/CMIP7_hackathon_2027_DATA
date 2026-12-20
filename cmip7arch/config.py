@@ -34,6 +34,7 @@ class Settings:
     experiment_priority: list
     globus: dict
     complete_first: list
+    match_historical_members: dict   # {experiments: [...], models: [...]}
     catalog_dir: Path
     site_dir: Path
 
@@ -64,6 +65,8 @@ def load_settings(path: Path | None = None) -> Settings:
         experiment_priority=list(s.get("experiment_priority") or []),
         globus=dict(s.get("globus") or {}),
         complete_first=list(s.get("complete_first") or []),
+        match_historical_members={"experiments": list((s.get("match_historical_members") or {}).get("experiments") or []),
+                                  "models": list((s.get("match_historical_members") or {}).get("models") or [])},
         catalog_dir=REPO_ROOT / s.get("catalog_dir", "catalog"),
         site_dir=REPO_ROOT / s.get("site_dir", "docs"),
     )

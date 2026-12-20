@@ -71,6 +71,12 @@ experiment_priority: [historical, esm-hist, amip, scen7-m, scen7-h, scen7-vl, ab
 # Experiments to complete (all members, breadth-first among themselves) before anything
 # from other experiments is fetched. (Dec 2026: finish the historical archive first.)
 complete_first: [historical]
+# For these models, these experiments only take members with a matching historical run
+# (same variant label, published or already downloaded). Members are added automatically
+# when their historical run appears. (Dec 2026: ICON has 1 historical but 5 scenario members.)
+match_historical_members:
+  experiments: [scen7-m, scen7-h, scen7-vl]
+  models: [ICON-XPP-1-1]
 
 # Table folder names that differ from <prefix><frequency>, to match the CMIP6 archive
 table_names:
