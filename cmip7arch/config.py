@@ -35,6 +35,7 @@ class Settings:
     globus: dict
     complete_first: list
     match_historical_members: dict   # {experiments: [...], models: [...]}
+    offload_models: list             # downloaded by a separate `update --models` run, not the main one
     catalog_dir: Path
     site_dir: Path
 
@@ -65,6 +66,7 @@ def load_settings(path: Path | None = None) -> Settings:
         experiment_priority=list(s.get("experiment_priority") or []),
         globus=dict(s.get("globus") or {}),
         complete_first=list(s.get("complete_first") or []),
+        offload_models=list(s.get("offload_models") or []),
         match_historical_members={"experiments": list((s.get("match_historical_members") or {}).get("experiments") or []),
                                   "models": list((s.get("match_historical_members") or {}).get("models") or [])},
         catalog_dir=REPO_ROOT / s.get("catalog_dir", "catalog"),

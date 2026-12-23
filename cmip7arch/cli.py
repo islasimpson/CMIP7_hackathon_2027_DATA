@@ -61,6 +61,10 @@ def main(argv=None):
                          "are real totals) and are downloaded breadth-first together; each still "
                          "gets its own catalog and run lock.")
     ap.add_argument("--no-site", action="store_true", help="don't rebuild the website")
+    ap.add_argument("--models", default=None,
+                    help="for update: download only these source_ids (comma-separated), e.g. the "
+                         "settings' offload_models from another node. Uses its own run lock and "
+                         "writes no catalog or site (the main run does that).")
     ap.add_argument("-v", "--verbose", action="store_true")
     a = ap.parse_args(argv)
 
@@ -86,10 +90,19 @@ def main(argv=None):
     # One check/update at a time per wishlist, across all nodes (see runlock.py). A run over
     # several wishlists holds all their locks.
     settings.archive_root.mkdir(parents=True, exist_ok=True)
-    locks = []
+    a.models = [m.strip() for m in a.models.split(",") if m.strip()] if a.models else None
+    if a.models and a.command != "update":
+        log.error("--models is only for update")
+        return 2
+    lock_names = []
     for w in a.wishlists:
         name = wishlist_name(w)
-        lock = RunLock(settings.archive_root / (f".cmip7arch.{name}.runlock" if name else ".cmip7arch.runlock"))
+        lock_names.append(f".cmip7arch.{name}.runlock" if name else ".cmip7arch.runlock")
+    if a.models:   # a models-only run doesn't overlap the main one: its own single lock
+        lock_names = [".cmip7arch.models.runlock"]
+    locks = []
+    for lname in lock_names:
+        lock = RunLock(settings.archive_root / lname)
         try:
             lock.acquire()
         except LockHeld as e:
@@ -153,12 +166,26 @@ def _run(a, settings):
         for r in all_reqs:
             for e in r.experiments:
                 exp_order.setdefault(e, len(exp_order))
-        stats = download.run(combined, settings, dry_run=a.dry_run, deadline=deadline, exp_order=exp_order)
+        # Models in settings.offload_models are fetched by a separate `--models` run (e.g. on
+        # another node with a better route to their data node); the main run leaves them alone.
+        def src(it):
+            return it.remote.source if it.remote else None
+        if a.models:
+            dl = [it for it in combined if src(it) in a.models]
+        else:
+            dl = [it for it in combined if src(it) not in set(settings.offload_models)]
+            if len(dl) < len(combined):
+                log.info("leaving %s to the offload run", ", ".join(settings.offload_models))
+        stats = download.run(dl, settings, dry_run=a.dry_run, deadline=deadline, exp_order=exp_order)
         log.info("%s %d files (%s) for %d datasets; %d datasets installed",
                  "would fetch" if a.dry_run else "attempted", stats["files"], _gb(stats["bytes"]),
                  stats["datasets"], stats["installed"])
         if stats.get("deferred"):
             log.info("%d files deferred to the next run (time limit)", stats["deferred"])
+        if a.models:
+            if stats.get("failed"):
+                log.error("%d file downloads failed; rerun to retry", len(stats["failed"]))
+            return 0
         moved = download.move_retracted(combined, settings, dry_run=a.dry_run)
         if moved:
             log.warning("%s %d retracted datasets", "would move" if a.dry_run else "moved", len(moved))
