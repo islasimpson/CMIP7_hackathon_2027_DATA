@@ -21,6 +21,7 @@ from .stac import RemoteFile
 
 log = logging.getLogger(__name__)
 CHUNK = 8 * 1024 * 1024
+DEADLINE_GRACE = 3600   # seconds an in-flight download may run past the run's deadline
 
 
 def sha256_of(path: Path) -> str:
@@ -120,6 +121,13 @@ def fetch_file(rf: RemoteFile, dest: Path, settings: Settings, deadline: float |
                         for b in r.iter_content(CHUNK):
                             f.write(b)
                             h.update(b)
+                            # A slow multi-GB file can run hours past the deadline and push the
+                            # job into its walltime (no catalog/site that day). Stop it after
+                            # a grace period; the .part is kept and resumed by the next run.
+                            if deadline and time.time() > deadline + DEADLINE_GRACE:
+                                log.info("  %s: stopping at %.0f MB (time limit); resumes next run",
+                                         rf.name, part.stat().st_size / 2**20)
+                                raise Deferred()
                 digest = h.hexdigest()
                 if rf.size is not None and part.stat().st_size != rf.size:
                     size = part.stat().st_size
@@ -135,6 +143,8 @@ def fetch_file(rf: RemoteFile, dest: Path, settings: Settings, deadline: float |
                     raise IOError("unverified download without checksum")
                 part.replace(dest)
                 return digest
+            except Deferred:
+                raise
             except Exception as e:  # noqa: BLE001 - try next mirror / retry; keep .part to resume
                 last_err = e
                 log.warning("  %s from %s failed: %s", rf.name, url.split("/")[2], e)
