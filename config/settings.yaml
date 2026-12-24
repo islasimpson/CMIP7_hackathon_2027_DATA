@@ -28,8 +28,13 @@ stac_cache_hours: 6
 max_per_host: 2
 host_limits:
   esgf.ceda.ac.uk: 2          # was 1 (Nov 2026: TLS drops at 2); retried at 2 in Dec 2026
-  crd-esgf-drc.ec.gc.ca: 3    # CCCma: ~1 MB/s per connection, so more streams help
+  crd-esgf-drc.ec.gc.ca: 2    # CCCma: was 3; it seems to block clients that send too many requests (Dec 2026)
   esgf.nci.org.au: 3          # NCI: slow per connection; interrupted files now resume
+# Minimum seconds between the starts of two requests to a node (all threads together).
+# Dec 2026: CCCma stops answering an address for hours after a burst of requests (seen
+# from Casper compute nodes and then from data-access within ~15 min of starting).
+host_min_interval:
+  crd-esgf-drc.ec.gc.ca: 10
 # Attempts per file, and the waits (seconds) between attempts: ~14 min in total,
 # so a node that is briefly throttling us has time to recover.
 download_retries: 5

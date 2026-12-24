@@ -24,6 +24,7 @@ class Settings:
     cache_dir: Path
     max_per_host: int
     host_limits: dict
+    host_min_interval: dict
     download_retry_waits: list
     download_retries: int
     download_timeout: int
@@ -56,6 +57,7 @@ def load_settings(path: Path | None = None) -> Settings:
         cache_dir=REPO_ROOT / ".cache",
         max_per_host=int(s.get("max_per_host", 2)),
         host_limits={k: int(v) for k, v in (s.get("host_limits") or {}).items()},
+        host_min_interval={k: float(v) for k, v in (s.get("host_min_interval") or {}).items()},
         download_retry_waits=[int(x) for x in (s.get("download_retry_waits") or [60, 120, 240, 420])],
         download_retries=int(s.get("download_retries", 3)),
         download_timeout=int(s.get("download_timeout", 300)),

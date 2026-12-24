@@ -58,6 +58,36 @@ def _host_slot(host: str, settings: Settings) -> threading.BoundedSemaphore:
 FREQ_ORDER = {"fx": 0, "mon": 1, "day": 2}
 
 
+_last_request: dict[str, float] = {}
+
+
+class _paced:
+    def __init__(self, host, settings):
+        self.host, self.settings = host, settings
+
+    def __enter__(self):
+        _pace(self.host, self.settings)
+
+    def __exit__(self, *exc):
+        return False
+
+
+def _pace(host: str, settings: Settings) -> None:
+    """Space out request starts to hosts in settings.host_min_interval (seconds), for data
+    nodes that block a client that sends requests too quickly."""
+    gap = settings.host_min_interval.get(host)
+    if not gap:
+        return
+    while True:
+        with _host_lock:
+            now = time.time()
+            nxt = _last_request.get(host, 0) + gap
+            if now >= nxt:
+                _last_request[host] = now
+                return
+        time.sleep(nxt - now)
+
+
 def _host(f: RemoteFile) -> str:
     return f.urls[0].split("/")[2].split(":")[0]
 
@@ -102,6 +132,7 @@ def fetch_file(rf: RemoteFile, dest: Path, settings: Settings, deadline: float |
                 if have:
                     headers["Range"] = f"bytes={have}-"
                 with _host_slot(host, settings), \
+                        _paced(host, settings), \
                         requests.get(url, stream=True, verify=verify,
                                      timeout=(settings.download_connect_timeout,
                                               settings.download_timeout),
