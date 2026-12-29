@@ -55,6 +55,7 @@ globus:
   destination_collection: 6b5ab960-7bbf-11e8-9450-0a6d4e044368   # NCAR Campaign Storage
   hosts:
     - esgf.nci.org.au      # ACCESS-ESM1-6: ~390 MB/s by Globus vs ~0.5 MB/s over HTTPS (Dec 2026)
+    - esgf-node.ornl.gov   # MRI-ESM3-4 etc.: ~0.3 TB/day over HTTPS with 503/504 errors (Dec 2026)
   batch_files: 400         # files per Globus task
   verify_threads: 4        # parallel sha256 checks of delivered files
   batch_tries: 3       # submit a failed batch up to this many times (endpoint errors are often brief)
