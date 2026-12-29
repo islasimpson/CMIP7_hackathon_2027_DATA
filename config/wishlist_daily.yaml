@@ -45,3 +45,12 @@ requests:
     variables:
       - siconc_tavg-u-hxy-u       # sea-ice concentration (stored under SIday)
       - tos_tavg-u-hxy-sea        # SST (stored under Oday)
+
+  # Daily winds on 19 pressure levels: historical, first member per model only (Dec 29;
+  # ~2 TB; all members would be ~15 TB). UKCM2a-0-HH excluded above (~5 TB per member).
+  - experiments: [historical]
+    frequency: day
+    members: 1
+    variables:
+      - ua_tavg-p19-hxy-air
+      - va_tavg-p19-hxy-air
