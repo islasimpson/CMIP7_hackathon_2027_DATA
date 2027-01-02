@@ -93,6 +93,14 @@ requests:
                 hus_tavg-p19-hxy-u ]
     exclude_models: [UKCM2a-0-HH]   # high-res: ~3 TB of pressure-level data; skipped for now
 
+  # ...and for UKCM2a-0-HH, historical only (Jan 2027; ~2 TB for 3 members)
+  - experiments: [historical]
+    frequency: mon
+    variables: [ta_tavg-p19-hxy-air, ua_tavg-p19-hxy-air, va_tavg-p19-hxy-air,
+                zg_tavg-p19-hxy-air, wap_tavg-p19-hxy-air, hur_tavg-p19-hxy-air,
+                hus_tavg-p19-hxy-u ]
+    models: [UKCM2a-0-HH]
+
   # Aerosols: every single-level (2-D) monthly field in the CMIP7 Data Request
   # aerosol realm (CMIP6 AERmon + a few Emon): total/fine/speciated ("compositional")
   # AOD, absorption AOD, emissions, wet/dry deposition, aerosol-free radiative

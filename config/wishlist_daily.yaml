@@ -54,3 +54,16 @@ requests:
     variables:
       - ua_tavg-p19-hxy-air
       - va_tavg-p19-hxy-air
+
+  # UKCM2a-0-HH (high-res; excluded above): key daily fields for historical only
+  # (Jan 2027; ~1.6 TB for 2 members)
+  - experiments: [historical]
+    frequency: day
+    models: [UKCM2a-0-HH]
+    exclude_models: []
+    variables:
+      - pr_tavg-u-hxy-u
+      - tas_tavg-h2m-hxy-u
+      - tas_tmax-h2m-hxy-u
+      - tas_tmin-h2m-hxy-u
+      - psl_tavg-u-hxy-u
